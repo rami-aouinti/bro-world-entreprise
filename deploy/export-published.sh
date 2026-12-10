@@ -9,7 +9,9 @@ parent_dir="$(dirname "$SNAPSHOT_DIR")"
 [[ -d "$parent_dir" ]] || exit 1
 stage="$(mktemp -d "$parent_dir/.snapshot.XXXXXX")"
 trap 'rm -rf -- "$stage"' EXIT
-dc=(docker compose --env-file "$CMS_ENV_FILE" -f compose.production.yaml)
+compose="${CMS_COMPOSE_FILE:-compose.production.yaml}"
+case "$compose" in compose.production.yaml|compose.compact.yaml) ;; *) exit 2 ;; esac
+dc=(docker compose --env-file "$CMS_ENV_FILE" -f "$compose")
 # Freeze CMS publication while exporting all five components; separate CLI invocations do not share a transaction.
 for kind in content appearance brand pages navigation; do
   "${dc[@]}" exec -T cms php bin/console "cms:$kind:export" --no-ansi > "$stage/$kind.json"

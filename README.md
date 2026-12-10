@@ -111,3 +111,6 @@ Security & Identity lists active local CMS sessions with idle expiry, current-se
 
 ## Compact backup candidate
 See `deploy/COMPACT-BACKUP.md`. Database-only dump and media archive, private checksums, 14-day retention, shared maintenance lock, optional systemd daily backup and hourly session cleanup. Backup deliberately pauses only Enterprise API containers; public static content remains available. No automatic timer installation, offsite encryption or complete restore rehearsal yet.
+
+## Controlled compact deployment
+See deploy/COMPACT-DEPLOYMENT.md. Operator-approved exact main SHA, four CI gates, real production snapshot candidate, previous CMS image and static backup, compact data backup, migrations and public smoke tests. No automatic database rollback, atomic Plesk activation, or unattended deployment yet. Freeze writes and build frontend off VPS.

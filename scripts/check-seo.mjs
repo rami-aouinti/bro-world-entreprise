@@ -1,6 +1,6 @@
 import {readFile} from 'node:fs/promises';
 const origin='https://bro-world.de';
-const routes=['/','/solutions/','/technology/','/about/','/resources/',...['commerce','shopware','crm','workspace','helpdesk','connect'].map(s=>'/solutions/'+s+'/')];
+const routes=['/','/solutions/','/technology/','/about/','/resources/','/contact/',...['commerce','shopware','crm','workspace','helpdesk','connect'].map(s=>'/solutions/'+s+'/')];
 const locales=['en','de','fr'],url=(l,r)=>origin+(l==='en'?'':'/'+l)+r;
 const errors=[],checks=[];
 for(const route of routes)for(const locale of locales){

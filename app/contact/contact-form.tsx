@@ -1,0 +1,10 @@
+'use client';
+import {useState,type FormEvent} from 'react';
+import {Alert,Button,Card,CardContent,Checkbox,FormControlLabel,MenuItem,Stack,TextField} from '@mui/material';
+import type {Locale} from '../i18n';
+import {contactCopy} from './copy';
+export function ContactForm({locale}:{locale:Locale}){
+ const t=contactCopy[locale];const [busy,setBusy]=useState(false),[result,setResult]=useState<'success'|'error'|'disabled'|null>(null);
+ async function submit(e:FormEvent<HTMLFormElement>){e.preventDefault();if(busy)return;const form=e.currentTarget,d=new FormData(form);setBusy(true);setResult(null);try{const r=await fetch('/api/v1/contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:d.get('name'),email:d.get('email'),message:d.get('message'),kind:d.get('kind'),website:d.get('website'),locale,privacyAcknowledged:d.get('privacy')==='on'})});if(r.status===503){setResult('disabled');return}if(r.status!==202)throw Error('Submission failed');setResult('success');form.reset()}catch{setResult('error')}finally{setBusy(false)}}
+ return <Card sx={{maxWidth:720,mt:4}}><CardContent><Stack component="form" spacing={2} onSubmit={submit}>{result&&<Alert severity={result==='success'?'success':result==='disabled'?'info':'error'}>{t[result]}</Alert>}<TextField name="kind" select label={t.kind} defaultValue="contact"><MenuItem value="contact">{t.contact}</MenuItem><MenuItem value="demo">{t.demo}</MenuItem></TextField><TextField name="name" label={t.name} required slotProps={{htmlInput:{maxLength:120}}}/><TextField name="email" label={t.email} type="email" required slotProps={{htmlInput:{maxLength:254}}}/><TextField name="message" label={t.message} required multiline minRows={5} slotProps={{htmlInput:{maxLength:4000}}}/><div aria-hidden="true" style={{position:'absolute',left:-10000}}><input name="website" tabIndex={-1} autoComplete="off"/></div><FormControlLabel label={t.privacy} control={<Checkbox name="privacy" required/>}/><Button type="submit" variant="contained" disabled={busy}>{t.send}</Button></Stack></CardContent></Card>
+}

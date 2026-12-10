@@ -5,7 +5,7 @@ namespace App\Controller;
 use App\Entity\SolutionContent;
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\DBAL\Exception\UniqueConstraintViolationException;
-use Symfony\Component\DependencyInjection\Attribute\Autowire;
+use App\Security\AdminTokenAuthenticator;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\Routing\Attribute\Route;
@@ -15,7 +15,7 @@ final class AdminContentController
 {
     public function __construct(
         private EntityManagerInterface $em,
-        #[Autowire('%env(CMS_ADMIN_TOKEN)%')] private string $token,
+        private AdminTokenAuthenticator $auth,
     ) {}
 
     private function response(array $data, int $status=200): JsonResponse
@@ -23,15 +23,11 @@ final class AdminContentController
         return new JsonResponse($data, $status, ['Cache-Control'=>'no-store']);
     }
 
-    private function authorized(Request $request): bool
-    {
-        return strlen($this->token)>=32 && hash_equals('Bearer '.$this->token, (string)$request->headers->get('Authorization'));
-    }
 
     #[Route('', methods:['GET'])]
     public function list(Request $request): JsonResponse
     {
-        if (!$this->authorized($request)) return $this->response(['error'=>'unauthorized'],401);
+        if (!$this->auth->authenticate($request)) return $this->response(['error'=>'unauthorized'],401);
         $items=$this->em->getRepository(SolutionContent::class)->findBy([],['locale'=>'ASC','position'=>'ASC','slug'=>'ASC']);
         return $this->response(['items'=>array_map(static fn(SolutionContent $s)=>$s->toAdminArray(),$items)]);
     }
@@ -50,7 +46,9 @@ final class AdminContentController
 
     private function save(Request $request,?int $id): JsonResponse
     {
-        if (!$this->authorized($request)) return $this->response(['error'=>'unauthorized'],401);
+        $actor=$this->auth->authenticate($request);
+        if (!$actor) return $this->response(['error'=>'unauthorized'],401);
+        if (!$actor->canEdit()) return $this->response(['error'=>'forbidden'],403);
         if ($request->getContentTypeFormat()!=='json') return $this->response(['error'=>'json_required'],415);
         if (strlen($request->getContent())>65536) return $this->response(['error'=>'payload_too_large'],413);
         try {$d=json_decode($request->getContent(),true,32,JSON_THROW_ON_ERROR);} catch(\JsonException){return $this->response(['error'=>'invalid_json'],400);}
@@ -62,7 +60,12 @@ final class AdminContentController
         $item->slug=$candidate->slug;$item->locale=$candidate->locale;$item->title=$candidate->title;$item->description=$candidate->description;
         $item->published=$d['published'];$item->position=$d['position'];
         $this->em->persist($item);
-        try {$this->em->flush();} catch(UniqueConstraintViolationException){return $this->response(['error'=>'duplicate_slug_locale'],409);}
+        try {
+            $this->em->wrapInTransaction(function() use ($item,$actor,$id): void {
+                $this->em->flush();
+                $this->em->getConnection()->insert('cms_audit',['actor'=>$actor->username,'action'=>$id===null?'create':'update','content_id'=>$item->getId(),'created_at'=>gmdate('Y-m-d H:i:s')]);
+            });
+        } catch(UniqueConstraintViolationException){return $this->response(['error'=>'duplicate_slug_locale'],409);}
         return $this->response($item->toAdminArray(),$id===null?201:200);
     }
 }

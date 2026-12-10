@@ -26,7 +26,6 @@ jobs:
       APP_ENV: prod
       APP_DEBUG: "0"
       APP_SECRET: ci-only-secret-not-for-production
-      CMS_ADMIN_TOKEN: ci-only-admin-token-0123456789abcdef
       DATABASE_URL: mysql://enterprise:ci-pass@127.0.0.1:3306/enterprise?serverVersion=8.4
     steps:
       - uses: actions/checkout@v4
@@ -42,12 +41,16 @@ jobs:
       - run: php bin/console doctrine:migrations:migrate --no-interaction
       - run: php bin/console doctrine:schema:validate
       - run: |
+          CMS_ADMIN_TOKEN=$(php bin/console cms:admin:issue-token ci-admin admin --no-ansi)
+          VIEWER_TOKEN=$(php bin/console cms:admin:issue-token ci-viewer viewer --no-ansi)
           php -S 127.0.0.1:8080 -t public public/index.php > /tmp/cms.log 2>&1 &
           curl --retry 10 --retry-connrefused --retry-delay 1 -fsS http://127.0.0.1:8080/health/ready
           curl -fsS http://127.0.0.1:8080/api/v1/de/solutions | grep '"items":\[\]'
           test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8080/api/v1/de/solutions/missing)" = 404
           test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8080/api/admin/solutions)" = 401
           test "$(curl -s -o /dev/null -w '%{http_code}' -H 'Authorization: Bearer wrong' http://127.0.0.1:8080/api/admin/solutions)" = 401
+          curl -fsS -H "Authorization: Bearer $VIEWER_TOKEN" http://127.0.0.1:8080/api/admin/solutions
+          test "$(curl -s -o /dev/null -w '%{http_code}' -H "Authorization: Bearer $VIEWER_TOKEN" -H 'Content-Type: application/json' -d '{}' http://127.0.0.1:8080/api/admin/solutions)" = 403
           curl -fsS -H "Authorization: Bearer $CMS_ADMIN_TOKEN" -H 'Content-Type: application/json' -d '{"slug":"test","locale":"de","title":"Test","description":"Draft","published":false,"position":0}' http://127.0.0.1:8080/api/admin/solutions
           test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8080/api/v1/de/solutions/test)" = 404
           curl -fsS -H "Authorization: Bearer $CMS_ADMIN_TOKEN" -H 'Content-Type: application/json' -X PUT -d '{"slug":"test","locale":"de","title":"Test","description":"Published","published":true,"position":0}' http://127.0.0.1:8080/api/admin/solutions/1

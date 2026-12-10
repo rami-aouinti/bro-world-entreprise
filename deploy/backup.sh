@@ -18,4 +18,5 @@ tar -tzf "$stage/media.tar.gz" >/dev/null
 (cd "$stage"; sha256sum database.sql.gz media.tar.gz > SHA256SUMS)
 mv -T "$stage" "$BACKUP_DIR/$stamp"
 trap - EXIT
+if ! "${dc[@]}" exec -T cms php bin/console cms:operations:record backup success "$stamp"; then echo 'Backup exists; receipt recording failed' >&2; fi
 printf 'Backup saved: %s\n' "$BACKUP_DIR/$stamp"

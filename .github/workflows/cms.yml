@@ -122,3 +122,6 @@ jobs:
           test "$(curl -s -o /dev/null -w '%{http_code}' -H "Authorization: Bearer $VIEWER_TOKEN" http://127.0.0.1:8080/api/admin/identity/me)" = 401
           curl -fsS -H "Authorization: Bearer $CMS_ADMIN_TOKEN" http://127.0.0.1:8080/api/admin/identity/audit | python3 -c 'import json,sys; assert any(x["action"]=="credential_revoke" for x in json.load(sys.stdin)["items"])'
           curl -fsS http://127.0.0.1:8080/api/v1/oidc/config | python3 -c 'import json,sys; assert json.load(sys.stdin)["enabled"] is False'
+          test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8080/api/admin/operations)" = 401
+          php bin/console cms:operations:record backup success ci-backup
+          curl -fsS -H "Authorization: Bearer $CMS_ADMIN_TOKEN" http://127.0.0.1:8080/api/admin/operations | python3 -c 'import json,sys; d=json.load(sys.stdin); assert d["database"]["status"]=="up"; assert d["media"]["registeredFiles"]==1; assert d["operations"][0]["reference"]=="ci-backup"; assert d["configuration"]["mailMode"]=="sandbox"'

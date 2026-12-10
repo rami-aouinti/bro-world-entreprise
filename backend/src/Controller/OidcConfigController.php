@@ -28,7 +28,7 @@ final readonly class OidcConfigController
    if(!is_int($ttl)||$ttl<=0)return new JsonResponse(['error'=>'invalid_expiry'],401,$headers);
    $response=new JsonResponse(['connected'=>true],200,$headers);
    $this->session->revoke($r);
-   $response->headers->setCookie($this->session->cookie($token,time()+min($ttl,3600),$identity->username));
+   $response->headers->setCookie($this->session->cookie($token,time()+min($ttl,3600),$identity->username,is_string($data['refresh_token']??null)?$data['refresh_token']:null));
    return $response;
   }catch(\Throwable){return new JsonResponse(['error'=>'exchange_failed'],401,$headers);}
  }

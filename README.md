@@ -102,3 +102,6 @@ Encrypted HttpOnly cookie restores admin login after reload until access-token e
 
 ## Server-side OIDC sessions
 MySQL `cms_session` stores hashed opaque identifiers and encrypted access tokens. The browser receives a fixed-length Secure HttpOnly cookie; logout revokes its database record. Migration required, old cookie sessions must sign in again. `cms:sessions:purge` removes expired records; scheduling remains operator-managed. Automatic refresh and Keycloak global logout are separate future steps. CI exercises encryption, expiry, tamper rejection and revocation against the migrated database.
+
+## Automatic OIDC refresh candidate
+Server-side encrypted refresh credentials, proactive refresh within 60 seconds of access-token expiry, MySQL row lock serializes refresh and logout, refreshed identity revalidated against original actor, local idle limit 30 minutes and absolute cap 8 hours. No background browser polling. Refresh failure deletes the local session and requires login; transient IdP outages also require login. Existing sessions without refresh credentials remain short-lived. Migration required. Real Keycloak refresh integration and concurrency testing remain pending.

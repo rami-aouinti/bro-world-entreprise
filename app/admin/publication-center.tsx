@@ -1,0 +1,13 @@
+'use client';
+import {useEffect,useState} from 'react';
+import {Alert,Button,Card,CardContent,Chip,Stack,Table,TableBody,TableCell,TableContainer,TableHead,TableRow,Typography} from '@mui/material';
+type Publication={id:number;actor:string;status:string;created_at:string;updated_at:string;release_sha:string|null};
+export function PublicationCenter({token}:{token:string}){
+ const [items,setItems]=useState<Publication[]>([]),[busy,setBusy]=useState(false),[error,setError]=useState('');
+ async function api(path='',method='GET'){const r=await fetch('/api/admin/publications'+path,{method,headers:{Authorization:'Bearer '+token},cache:'no-store'});if(!r.ok)throw Error('Publication request failed ('+r.status+')');return r.json()}
+ async function load(){setBusy(true);setError('');try{setItems((await api()).items)}catch(e){setError(e instanceof Error?e.message:'Load failed')}finally{setBusy(false)}}
+ useEffect(()=>{void load()},[token]);
+ async function action(path:string){setBusy(true);setError('');try{await api(path,'POST');await load()}catch(e){setError(e instanceof Error?e.message:'Request failed')}finally{setBusy(false)}}
+ const active=items.some(i=>i.status==='queued'||i.status==='building');
+ return <Stack spacing={2}><Typography variant="h4" fontWeight={800}>Publishing center</Typography><Alert severity="info">Publish content in its editor first. Requesting a release queues an operator-reviewed build of approved content; it does not immediately change the live site.</Alert>{error&&<Alert severity="error">{error}</Alert>}<Stack direction="row" spacing={2}><Button variant="contained" disabled={busy||active||!!error} onClick={()=>{if(window.confirm('Request a production website release?'))void action('')}}>Request publication</Button><Button disabled={busy} onClick={()=>void load()}>Refresh</Button></Stack><Card><CardContent><Typography variant="h6">Release history</Typography><TableContainer><Table size="small"><TableHead><TableRow>{['Request','Status','Requested UTC','Updated UTC','Commit','Action'].map(h=><TableCell key={h}>{h}</TableCell>)}</TableRow></TableHead><TableBody>{items.map(i=><TableRow key={i.id}><TableCell>#{i.id}</TableCell><TableCell><Chip size="small" label={i.status} color={i.status==='deployed'?'success':i.status==='failed'?'error':'default'}/></TableCell><TableCell>{i.created_at}</TableCell><TableCell>{i.updated_at}</TableCell><TableCell>{i.release_sha?.slice(0,12)??'—'}</TableCell><TableCell>{i.status==='queued'&&<Button disabled={busy} color="error" onClick={()=>void action('/'+i.id+'/cancel')}>Cancel</Button>}</TableCell></TableRow>)}</TableBody></Table></TableContainer>{!items.length&&<Typography color="text.secondary">No publication requests.</Typography>}</CardContent></Card></Stack>
+}

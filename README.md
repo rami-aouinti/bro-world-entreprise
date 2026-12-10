@@ -117,3 +117,6 @@ See deploy/COMPACT-DEPLOYMENT.md. Operator-approved exact main SHA, four CI gate
 
 ## Optional Enterprise monitoring
 See deploy/monitoring/README.md for the private aggregate metrics listener, Prometheus job, alert rules and Grafana dashboard. No new persistent monitoring service. Shared network trust is required; HTTP request metrics and resource exporters remain future work.
+
+## Publishing center
+Admin-only release request queue, cancellation and operator-controlled build/deploy state. See deploy/PUBLISHING.md. Actual snapshot export, off-host build and controlled deployment are still operator-triggered; no web-accessible shell execution or automatic production runner.

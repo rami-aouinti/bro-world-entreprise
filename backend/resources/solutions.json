@@ -1,0 +1,128 @@
+[
+  {
+    "slug": "commerce",
+    "locale": "en",
+    "title": "Bro World Commerce",
+    "description": "A modular e-commerce platform designed around independent services and connected shopping experiences.",
+    "position": 0
+  },
+  {
+    "slug": "shopware",
+    "locale": "en",
+    "title": "Bro World Shopware",
+    "description": "A collection of storefront themes and extensions for the Shopware ecosystem.",
+    "position": 10
+  },
+  {
+    "slug": "crm",
+    "locale": "en",
+    "title": "Bro World CRM",
+    "description": "A solution area for organizing customer relationships and business processes.",
+    "position": 20
+  },
+  {
+    "slug": "workspace",
+    "locale": "en",
+    "title": "Bro World Workspace",
+    "description": "A solution area for connected work, information and collaboration.",
+    "position": 30
+  },
+  {
+    "slug": "helpdesk",
+    "locale": "en",
+    "title": "Bro World HelpDesk",
+    "description": "A solution area for structured customer support and ticket management.",
+    "position": 40
+  },
+  {
+    "slug": "connect",
+    "locale": "en",
+    "title": "Bro World Connect",
+    "description": "An integration solution area for connecting applications through APIs and workflows.",
+    "position": 50
+  },
+  {
+    "slug": "commerce",
+    "locale": "de",
+    "title": "Bro World Commerce",
+    "description": "Eine modulare E-Commerce-Plattform mit unabhängigen Diensten und vernetzten Einkaufserlebnissen.",
+    "position": 0
+  },
+  {
+    "slug": "shopware",
+    "locale": "de",
+    "title": "Bro World Shopware",
+    "description": "Themes und Erweiterungen für das Shopware-Ökosystem.",
+    "position": 10
+  },
+  {
+    "slug": "crm",
+    "locale": "de",
+    "title": "Bro World CRM",
+    "description": "Ein Lösungsbereich für Kundenbeziehungen und Geschäftsprozesse.",
+    "position": 20
+  },
+  {
+    "slug": "workspace",
+    "locale": "de",
+    "title": "Bro World Workspace",
+    "description": "Ein Lösungsbereich für vernetzte Arbeit, Informationen und Zusammenarbeit.",
+    "position": 30
+  },
+  {
+    "slug": "helpdesk",
+    "locale": "de",
+    "title": "Bro World HelpDesk",
+    "description": "Ein Lösungsbereich für strukturierten Support und Ticketmanagement.",
+    "position": 40
+  },
+  {
+    "slug": "connect",
+    "locale": "de",
+    "title": "Bro World Connect",
+    "description": "Ein Lösungsbereich zur Verbindung von Anwendungen über APIs und Workflows.",
+    "position": 50
+  },
+  {
+    "slug": "commerce",
+    "locale": "fr",
+    "title": "Bro World Commerce",
+    "description": "Une plateforme e-commerce modulaire fondée sur des services indépendants et des expériences connectées.",
+    "position": 0
+  },
+  {
+    "slug": "shopware",
+    "locale": "fr",
+    "title": "Bro World Shopware",
+    "description": "Des thèmes et extensions pour l’écosystème Shopware.",
+    "position": 10
+  },
+  {
+    "slug": "crm",
+    "locale": "fr",
+    "title": "Bro World CRM",
+    "description": "Un domaine de solutions pour les relations clients et les processus métier.",
+    "position": 20
+  },
+  {
+    "slug": "workspace",
+    "locale": "fr",
+    "title": "Bro World Workspace",
+    "description": "Un domaine de solutions pour le travail connecté, les informations et la collaboration.",
+    "position": 30
+  },
+  {
+    "slug": "helpdesk",
+    "locale": "fr",
+    "title": "Bro World HelpDesk",
+    "description": "Un domaine de solutions pour le support structuré et la gestion des tickets.",
+    "position": 40
+  },
+  {
+    "slug": "connect",
+    "locale": "fr",
+    "title": "Bro World Connect",
+    "description": "Un domaine de solutions pour connecter les applications via des API et des workflows.",
+    "position": 50
+  }
+]

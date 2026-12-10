@@ -123,3 +123,6 @@ Admin-only release request queue, cancellation and operator-controlled build/dep
 
 ## Isolated disaster recovery rehearsal
 See deploy/COMPACT-BACKUP.md and deploy/rehearse-restore.sh. Restore trusted backup into disposable network-isolated MySQL and temporary media storage, verify critical tables, disable restored credentials, clean up. CI checks the restored seeded content count. Production recovery and per-file media reconciliation remain separate validation steps.
+
+## Production acceptance
+See deploy/ACCEPTANCE.md and deploy/accept-production.sh. Read-only public checks, mock-provider refresh integration and explicit manual production acceptance gates. No automatic production sign-off.

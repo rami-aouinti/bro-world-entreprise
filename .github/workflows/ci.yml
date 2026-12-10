@@ -21,6 +21,12 @@ jobs:
       - run: npm run test:navigation
       - run: npm run typecheck
       - run: npm run build
+      - run: npm run seo:check > seo-report.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: seo-report
+          path: seo-report.json
       - uses: actions/upload-artifact@v4
         with:
           name: corporate-website

@@ -16,7 +16,8 @@
     "cms:pages": "node scripts/prepare-pages.mjs",
     "test:pages": "node --test scripts/pages.test.mjs",
     "cms:navigation": "node scripts/prepare-navigation.mjs",
-    "test:navigation": "node --test scripts/navigation.test.mjs"
+    "test:navigation": "node --test scripts/navigation.test.mjs",
+    "seo:check": "node scripts/check-seo.mjs"
   },
   "dependencies": {
     "next": "^16.0.0",

@@ -14,6 +14,10 @@ flock -x 9
 stage="$(mktemp -d "$RELEASE_ROOT/releases/.stage.XXXXXX")"
 trap 'rm -rf -- "$stage"' EXIT
 cp -a "$BUILD_DIR/." "$stage/"
+# Candidate staging is private; only copied public website files become readable.
+# Parent release root must be configured by the operator for webserver traversal.
+find "$stage" -type d -exec chmod 0755 {} +
+find "$stage" -type f -exec chmod 0644 {} +
 # Refuse symlinks in release artifact.
 if find "$stage" -type l -print -quit | grep -q .; then echo 'Unexpected symlink in build' >&2; exit 1; fi
 mv -T "$stage" "$RELEASE_ROOT/releases/$RELEASE_ID"

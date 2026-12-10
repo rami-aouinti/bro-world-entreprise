@@ -8,7 +8,7 @@ permissions:
 jobs:
   smoke:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 35
     env:
       CMS_APP_SECRET: ci-only-secret
       CMS_DB_PASSWORD: ci-pass
@@ -42,5 +42,27 @@ jobs:
           CANDIDATE_DIR=/tmp/bw-candidate bash deploy/verify-candidate.sh
           echo tampered >> /tmp/bw-candidate/site/index.html
           if CANDIDATE_DIR=/tmp/bw-candidate bash deploy/verify-candidate.sh; then echo 'Tampered artifact accepted'; exit 1; fi
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Build a release from real CMS exports
+        run: |
+          docker compose -f compose.production.yaml exec -T cms php bin/console cms:content:seed --publish --no-interaction
+          export CMS_ENV_FILE=/tmp/bw-ci.env
+          touch "$CMS_ENV_FILE"
+          export SNAPSHOT_DIR=/tmp/bw-published
+          export CANDIDATE_DIR=/tmp/bw-real-candidate
+          bash deploy/export-published.sh
+          bash deploy/build-release.sh
+          bash deploy/verify-candidate.sh
+          RELEASE_ROOT=/tmp/bw-real-release RELEASE_ID=ci-published bash deploy/activate-candidate.sh
+          test "$(readlink /tmp/bw-real-release/current)" = releases/ci-published
+          test -r /tmp/bw-real-release/current/index.html
+          curl -fsS http://127.0.0.1:8195/api/v1/en/solutions | python3 -c 'import json,sys; assert len(json.load(sys.stdin)["items"])==6'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: validated-cms-release
+          path: /tmp/bw-real-candidate/
+          if-no-files-found: error
       - if: always()
         run: docker compose -f compose.production.yaml logs --tail=80 && docker compose -f compose.production.yaml down -v

@@ -90,3 +90,6 @@ Administrator-only GET `/api/admin/operations` returns a current DB probe, conte
 
 ## Unified release pipeline
 `deploy/export-published.sh`, `deploy/build-release.sh`, `deploy/verify-candidate.sh`, `deploy/activate-candidate.sh` and read-only `deploy/preflight.sh` connect the five CMS snapshots to isolated static release candidates, checksums, SEO validation and explicit activation. See `deploy/PRODUCTION.md` for prerequisites. Snapshot consistency requires an operator-controlled publication freeze; no database-wide transactional export or signed artifact yet. Production CI tests candidate checksum tamper detection. Actual unified build with real CMS snapshots and activation on Strato remain unverified.
+
+## Final release validation
+Production Smoke CI now includes fresh database seeding, the five actual CMS export commands, isolated Next.js build and candidate activation in CI, with a downloadable validated-cms-release artifact on success. Use `deploy/init-production-env.sh` only for a new private configuration file and `deploy/verify-public.sh` after actual HTTPS activation. This does not deploy to Strato automatically. Static release directories are readable by the webserver after copying; operators must configure parent directory traversal and Plesk document root safely.

@@ -34,6 +34,13 @@ class SolutionContent
         $this->description = $description;
     }
 
+    public function getId(): ?int { return $this->id; }
+
+    public function toAdminArray(): array
+    {
+        return $this->toPublicArray() + ['id'=>$this->id,'published'=>$this->published,'position'=>$this->position];
+    }
+
     public function toPublicArray(): array
     {
         return ['slug'=>$this->slug,'locale'=>$this->locale,'title'=>$this->title,'description'=>$this->description];

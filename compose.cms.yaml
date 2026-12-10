@@ -4,6 +4,7 @@ services:
     environment:
       APP_ENV: prod
       APP_DEBUG: "0"
+      CMS_ADMIN_TOKEN: ${CMS_ADMIN_TOKEN:-}
       APP_SECRET: ${CMS_APP_SECRET:?Set CMS_APP_SECRET}
       DATABASE_URL: ${CMS_DATABASE_URL:?Set CMS_DATABASE_URL}
     ports:

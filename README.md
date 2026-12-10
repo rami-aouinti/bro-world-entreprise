@@ -39,3 +39,6 @@ docker compose -p bro-world-enterprise-cms -f compose.cms.yaml exec cms php bin/
 curl -fsS http://127.0.0.1:8195/health/ready
 ```
 The PHP built-in server is for local smoke testing only, not production. Before launch: lock dependencies, production PHP-FPM web server, authentication and authorization, admin CRUD, API Platform/OpenAPI, fixtures, frontend publishing integration, security tests and backup policy. No real credentials are committed.
+
+## Development administration
+`/admin/` is a static Material UI administration shell with a content list, draft/published counters and create/update form. It calls `/api/admin/solutions` on the same origin; a local reverse proxy is required to connect it to the CMS. The CMS requires a separately generated administrator token of at least 32 characters (`CMS_ADMIN_TOKEN`); empty tokens deny all requests. The browser keeps the token in memory only. Do not expose this temporary shared-token administration in production: individual authentication, roles, audit logging, rate limits and HTTPS deployment are pending. Published CMS records are visible in the public API, not yet in the static corporate pages. CI exercises rejection of unauthorized requests and draft/public transitions. No delete operation yet.

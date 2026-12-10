@@ -26,6 +26,7 @@ jobs:
       APP_ENV: prod
       APP_DEBUG: "0"
       APP_SECRET: ci-only-secret-not-for-production
+      CMS_ADMIN_TOKEN: ci-only-admin-token-0123456789abcdef
       DATABASE_URL: mysql://enterprise:ci-pass@127.0.0.1:3306/enterprise?serverVersion=8.4
     steps:
       - uses: actions/checkout@v4
@@ -34,7 +35,7 @@ jobs:
           php-version: '8.4'
           extensions: pdo_mysql
           tools: composer:v2
-      - run: composer validate --no-check-lock
+      - run: composer validate --no-check-lock --no-check-publish
       - run: composer install --no-interaction --prefer-dist
       - run: find src migrations config -name '*.php' -print0 | xargs -0 -n1 php -l
       - run: php bin/console lint:container
@@ -45,3 +46,9 @@ jobs:
           curl --retry 10 --retry-connrefused --retry-delay 1 -fsS http://127.0.0.1:8080/health/ready
           curl -fsS http://127.0.0.1:8080/api/v1/de/solutions | grep '"items":\[\]'
           test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8080/api/v1/de/solutions/missing)" = 404
+          test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8080/api/admin/solutions)" = 401
+          test "$(curl -s -o /dev/null -w '%{http_code}' -H 'Authorization: Bearer wrong' http://127.0.0.1:8080/api/admin/solutions)" = 401
+          curl -fsS -H "Authorization: Bearer $CMS_ADMIN_TOKEN" -H 'Content-Type: application/json' -d '{"slug":"test","locale":"de","title":"Test","description":"Draft","published":false,"position":0}' http://127.0.0.1:8080/api/admin/solutions
+          test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8080/api/v1/de/solutions/test)" = 404
+          curl -fsS -H "Authorization: Bearer $CMS_ADMIN_TOKEN" -H 'Content-Type: application/json' -X PUT -d '{"slug":"test","locale":"de","title":"Test","description":"Published","published":true,"position":0}' http://127.0.0.1:8080/api/admin/solutions/1
+          curl -fsS http://127.0.0.1:8080/api/v1/de/solutions/test | grep Published

@@ -113,3 +113,10 @@ jobs:
           php bin/console cms:notifications:process --no-interaction
           php bin/console cms:notifications:process --no-interaction | grep 'Processed 0'
           curl -fsS -H "Authorization: Bearer $CMS_ADMIN_TOKEN" http://127.0.0.1:8080/api/admin/notifications | python3 -c 'import json,sys; assert all(x["status"]=="simulated" and x["attempts"]==1 for x in json.load(sys.stdin)["items"])'
+          curl -fsS -H "Authorization: Bearer $CMS_ADMIN_TOKEN" http://127.0.0.1:8080/api/admin/identity/me | python3 -c 'import json,sys; assert json.load(sys.stdin)["role"]=="admin"'
+          test "$(curl -s -o /dev/null -w '%{http_code}' -H "Authorization: Bearer $VIEWER_TOKEN" http://127.0.0.1:8080/api/admin/identity/accounts)" = 403
+          curl -fsS -H "Authorization: Bearer $CMS_ADMIN_TOKEN" http://127.0.0.1:8080/api/admin/identity/accounts | python3 -c 'import json,sys; assert all("token_hash" not in x for x in json.load(sys.stdin)["items"])'
+          test "$(curl -s -o /dev/null -w '%{http_code}' -H "Authorization: Bearer $VIEWER_TOKEN" -H 'Content-Type: application/json' -d '{"username":"ci-admin"}' http://127.0.0.1:8080/api/admin/identity/revoke)" = 403
+          curl -fsS -H "Authorization: Bearer $CMS_ADMIN_TOKEN" -H 'Content-Type: application/json' -d '{"username":"ci-viewer"}' http://127.0.0.1:8080/api/admin/identity/revoke
+          test "$(curl -s -o /dev/null -w '%{http_code}' -H "Authorization: Bearer $VIEWER_TOKEN" http://127.0.0.1:8080/api/admin/identity/me)" = 401
+          curl -fsS -H "Authorization: Bearer $CMS_ADMIN_TOKEN" http://127.0.0.1:8080/api/admin/identity/audit | python3 -c 'import json,sys; assert any(x["action"]=="credential_revoke" for x in json.load(sys.stdin)["items"])'

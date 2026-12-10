@@ -17,7 +17,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: |
-          bash -n deploy/*.sh
+          for script in deploy/*.sh; do bash -n "$script"; done
           docker compose -f compose.production.yaml config --quiet
           docker compose -f compose.production.yaml up -d --build
           docker compose -f compose.production.yaml exec -T cms php bin/console doctrine:migrations:migrate --no-interaction

@@ -1,12 +1,12 @@
 FROM composer:2 AS composer
 FROM php:8.4-fpm
-RUN apt-get update && apt-get install -y --no-install-recommends libonig-dev libpng-dev libjpeg62-turbo-dev libwebp-dev && docker-php-ext-configure gd --with-jpeg --with-webp && docker-php-ext-install pdo_mysql mbstring gd opcache && rm -rf /var/lib/apt/lists/*
+RUN apt-get update && apt-get install -y --no-install-recommends unzip libonig-dev libpng-dev libjpeg62-turbo-dev libwebp-dev && docker-php-ext-configure gd --with-jpeg --with-webp && docker-php-ext-install pdo_mysql mbstring gd opcache && rm -rf /var/lib/apt/lists/*
 COPY --from=composer /usr/bin/composer /usr/bin/composer
 WORKDIR /app
 COPY composer.json ./
-RUN composer install --no-interaction --prefer-dist --no-dev --no-scripts
+RUN COMPOSER_ALLOW_SUPERUSER=1 composer install --no-interaction --prefer-dist --no-dev --no-scripts
 COPY . .
-RUN composer dump-autoload --no-dev --optimize && mkdir -p var/cache var/log var/media && chown -R www-data:www-data var
+RUN COMPOSER_ALLOW_SUPERUSER=1 composer dump-autoload --no-dev --optimize && mkdir -p var/cache var/log var/media && chown -R www-data:www-data var
 COPY deploy/php-production.ini /usr/local/etc/php/conf.d/zz-production.ini
 COPY deploy/fpm-pool.conf /usr/local/etc/php-fpm.d/zz-production.conf
 USER www-data

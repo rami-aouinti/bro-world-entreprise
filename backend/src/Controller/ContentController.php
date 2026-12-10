@@ -3,6 +3,7 @@ declare(strict_types=1);
 namespace App\Controller;
 use App\Entity\SolutionContent;
 use Doctrine\ORM\EntityManagerInterface;
+use Psr\Log\LoggerInterface;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\Routing\Attribute\Route;
 
@@ -12,10 +13,10 @@ final class ContentController
     public function live(): JsonResponse { return new JsonResponse(['status'=>'up']); }
 
     #[Route('/health/ready', methods: ['GET'])]
-    public function ready(EntityManagerInterface $em): JsonResponse
+    public function ready(EntityManagerInterface $em, LoggerInterface $logger): JsonResponse
     {
         try { $em->getConnection()->executeQuery('SELECT 1'); }
-        catch (\Throwable) { return new JsonResponse(['status'=>'down'], 503); }
+        catch (\Throwable $e) { $logger->error('CMS readiness database check failed', ['exception'=>$e::class,'code'=>$e->getCode()]); return new JsonResponse(['status'=>'down'], 503); }
         return new JsonResponse(['status'=>'up']);
     }
 

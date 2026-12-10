@@ -43,7 +43,8 @@ jobs:
       - run: |
           CMS_ADMIN_TOKEN=$(php bin/console cms:admin:issue-token ci-admin admin --no-ansi)
           VIEWER_TOKEN=$(php bin/console cms:admin:issue-token ci-viewer viewer --no-ansi)
-          php -S 127.0.0.1:8080 -t public public/index.php > /tmp/cms.log 2>&1 &
+          trap 'tail -n 100 /tmp/cms.log 2>/dev/null || true' EXIT
+          php -d variables_order=EGPCS -S 127.0.0.1:8080 -t public public/index.php > /tmp/cms.log 2>&1 &
           curl --retry 10 --retry-connrefused --retry-delay 1 -fsS http://127.0.0.1:8080/health/ready
           curl -fsS http://127.0.0.1:8080/api/v1/de/solutions | grep '"items":\[\]'
           test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8080/api/v1/de/solutions/missing)" = 404
@@ -59,3 +60,4 @@ jobs:
           php bin/console cms:content:seed --no-interaction | grep 'Inserted 0'
           curl -fsS -H "Authorization: Bearer $CMS_ADMIN_TOKEN" http://127.0.0.1:8080/api/admin/solutions | python3 -c 'import json,sys; assert len(json.load(sys.stdin)["items"]) == 19'
           curl -fsS http://127.0.0.1:8080/api/docs/openapi.json | python3 -c 'import json,sys; assert json.load(sys.stdin)["openapi"] == "3.0.3"'
+          php bin/console cms:content:export --no-ansi | python3 -c 'import json,sys; data=json.load(sys.stdin); assert data["schemaVersion"] == 1; assert len(data["items"]) == 1'

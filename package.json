@@ -6,7 +6,9 @@
     "dev": "next dev",
     "build": "next build",
     "start": "npx serve out",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test:publishing": "node --test scripts/publishing.test.mjs",
+    "cms:prepare": "node scripts/prepare-cms.mjs"
   },
   "dependencies": {
     "next": "^16.0.0",

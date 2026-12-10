@@ -12,12 +12,14 @@ export async function startOidc(config:Config){
  const url=new URL(config.issuer+'/protocol/openid-connect/auth');url.search=new URLSearchParams({client_id:config.clientId,response_type:'code',scope:'openid',redirect_uri:redirect,state,code_challenge:challenge,code_challenge_method:'S256'}).toString();location.assign(url);
 }
 export async function finishOidc(config:Config):Promise<string|null>{
- const params=new URLSearchParams(location.search);if(!params.has('code')&&!params.has('error'))return null;
+ const params=new URLSearchParams(location.search);if(!params.has('code')&&!params.has('error')){if(!config.enabled)return null;const response=await fetch('/api/v1/oidc/session',{cache:'no-store'});return response.ok&&(await response.json()).connected?'session':null;}
  history.replaceState(null,'',location.pathname);
  const raw=sessionStorage.getItem(key);sessionStorage.removeItem(key);
  if(!raw||params.has('error')||!config.enabled)throw Error('OIDC login failed');
  const saved=JSON.parse(raw);
  if(saved.state!==params.get('state')||saved.issuer!==config.issuer||saved.clientId!==config.clientId||Date.now()-saved.created>600000)throw Error('Invalid login state');
  const r=await fetch('/api/v1/oidc/exchange',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({code:params.get('code'),verifier:saved.verifier})});
- if(!r.ok)throw Error('OIDC exchange failed');const data=await r.json();if(typeof data.access_token!=='string')throw Error('Invalid access token');return data.access_token;
+ if(!r.ok)throw Error('OIDC exchange failed');const data=await r.json();if(data.connected!==true)throw Error('Invalid session');return 'session';
 }
+
+export async function endOidc(){const r=await fetch('/api/v1/oidc/logout',{method:'POST'});if(!r.ok)throw Error('Logout failed');}

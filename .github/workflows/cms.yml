@@ -41,6 +41,7 @@ jobs:
       - run: find src migrations config -name '*.php' -print0 | xargs -0 -n1 php -l
       - run: php bin/console lint:container
       - run: php tests/oidc-claims.php
+      - run: php tests/oidc-session.php
       - run: php bin/console doctrine:migrations:migrate --no-interaction
       - run: php bin/console doctrine:schema:validate
       - run: |

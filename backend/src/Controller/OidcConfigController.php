@@ -2,6 +2,7 @@
 declare(strict_types=1);
 namespace App\Controller;
 use App\Security\OidcAuthenticator;
+use App\Security\OidcSession;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
@@ -9,7 +10,7 @@ use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Contracts\HttpClient\HttpClientInterface;
 final readonly class OidcConfigController
 {
- public function __construct(private OidcAuthenticator $oidc,private HttpClientInterface $http,#[Autowire('%env(CMS_OIDC_INTROSPECTION_SECRET)%')]private string $secret){}
+ public function __construct(private OidcAuthenticator $oidc,private HttpClientInterface $http,private OidcSession $session,#[Autowire('%env(CMS_OIDC_INTROSPECTION_SECRET)%')]private string $secret){}
  #[Route('/api/v1/oidc/config',methods:['GET'])]
  public function config():JsonResponse{return new JsonResponse($this->oidc->config(),200,['Cache-Control'=>'no-store']);}
  #[Route('/api/v1/oidc/exchange',methods:['POST'])]
@@ -23,7 +24,22 @@ final readonly class OidcConfigController
    $data=$this->http->request('POST',$config['issuer'].'/protocol/openid-connect/token',['auth_basic'=>[$config['clientId'],$this->secret],'body'=>['grant_type'=>'authorization_code','code'=>$d['code'],'code_verifier'=>$d['verifier'],'redirect_uri'=>'https://bro-world.de/admin/'],'timeout'=>5,'max_duration'=>8,'max_redirects'=>0])->toArray();
    $token=$data['access_token']??null;
    if(!is_string($token)||!$this->oidc->authenticate($token))return new JsonResponse(['error'=>'forbidden'],403,$headers);
-   return new JsonResponse(['access_token'=>$token],200,$headers);
+   $ttl=$data['expires_in']??null;
+   if(!is_int($ttl)||$ttl<=0)return new JsonResponse(['error'=>'invalid_expiry'],401,$headers);
+   $response=new JsonResponse(['connected'=>true],200,$headers);
+   $response->headers->setCookie($this->session->cookie($token,time()+min($ttl,3600)));
+   return $response;
   }catch(\Throwable){return new JsonResponse(['error'=>'exchange_failed'],401,$headers);}
+ }
+ #[Route('/api/v1/oidc/session',methods:['GET'])]
+ public function session(Request $r):JsonResponse{
+  $token=$this->session->read($r);$identity=$token?$this->oidc->authenticate($token):null;
+  return new JsonResponse(['connected'=>$identity!==null],200,['Cache-Control'=>'no-store']);
+ }
+ #[Route('/api/v1/oidc/logout',methods:['POST'])]
+ public function logout(Request $r):JsonResponse{
+  if($r->headers->get('Origin')!=='https://bro-world.de')return new JsonResponse(['error'=>'forbidden'],403,['Cache-Control'=>'no-store']);
+  $response=new JsonResponse(['connected'=>false],200,['Cache-Control'=>'no-store']);
+  $response->headers->setCookie($this->session->clear());return $response;
  }
 }

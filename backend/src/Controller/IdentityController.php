@@ -2,6 +2,7 @@
 declare(strict_types=1);
 namespace App\Controller;
 use App\Security\AdminTokenAuthenticator;
+use App\Security\OidcSession;
 use Doctrine\DBAL\Connection;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
@@ -9,7 +10,7 @@ use Symfony\Component\Routing\Attribute\Route;
 #[Route('/api/admin/identity')]
 final readonly class IdentityController
 {
- public function __construct(private Connection $db,private AdminTokenAuthenticator $auth){}
+ public function __construct(private Connection $db,private AdminTokenAuthenticator $auth,private OidcSession $sessions){}
  private function json(array $data,int $status=200):JsonResponse{return new JsonResponse($data,$status,['Cache-Control'=>'private, no-store']);}
  #[Route('/me',methods:['GET'])]
  public function me(Request $r):JsonResponse{
@@ -49,5 +50,35 @@ final readonly class IdentityController
   $before=$r->query->getInt('before',0);
   $rows=$before>0?$this->db->fetchAllAssociative('SELECT id,actor,action,content_id,created_at FROM cms_audit WHERE id<? ORDER BY id DESC LIMIT 50',[$before]):$this->db->fetchAllAssociative('SELECT id,actor,action,content_id,created_at FROM cms_audit ORDER BY id DESC LIMIT 50');
   return $this->json(['items'=>$rows,'nextBefore'=>count($rows)===50?(int)$rows[49]['id']:null]);
+ }
+ #[Route('/sessions',methods:['GET'])]
+ public function sessions(Request $r):JsonResponse{
+  $actor=$this->auth->authenticate($r);
+  if(!$actor)return $this->json(['error'=>'unauthorized'],401);
+  $current=$this->sessions->hash($r);
+  $sql='SELECT session_hash,actor,created_at,expires_at,absolute_expires_at,access_expires_at FROM cms_session WHERE expires_at>UTC_TIMESTAMP()';
+  $args=[];
+  if($actor->role!=='admin'){$sql.=' AND actor=?';$args[]=$actor->username;}
+  $rows=$this->db->fetchAllAssociative($sql.' ORDER BY created_at DESC LIMIT 100',$args);
+  $items=array_map(static function(array $row)use($current){
+   $row['current']=$current!==null&&hash_equals($current,$row['session_hash']);
+   return $row;
+  },$rows);
+  return $this->json(['items'=>$items]);
+ }
+ #[Route('/sessions/{id}',requirements:['id'=>'[a-f0-9]{64}'],methods:['DELETE'])]
+ public function revokeSession(Request $r,string $id):JsonResponse{
+  $actor=$this->auth->authenticate($r);
+  if(!$actor)return $this->json(['error'=>'unauthorized'],401);
+  return $this->db->transactional(function()use($actor,$id,$r){
+   $row=$this->db->fetchAssociative('SELECT actor FROM cms_session WHERE session_hash=? FOR UPDATE',[$id]);
+   if(!$row||($actor->role!=='admin'&&$row['actor']!==$actor->username))return $this->json(['error'=>'not_found'],404);
+   $this->db->delete('cms_session',['session_hash'=>$id]);
+   $this->db->insert('cms_audit',['actor'=>$actor->username,'action'=>'session_revoke','content_id'=>0,'created_at'=>gmdate('Y-m-d H:i:s')]);
+   $current=$this->sessions->hash($r);$isCurrent=$current!==null&&hash_equals($current,$id);
+   $response=$this->json(['revoked'=>true,'current'=>$isCurrent]);
+   if($isCurrent)$response->headers->setCookie($this->sessions->clear());
+   return $response;
+  });
  }
 }

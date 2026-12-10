@@ -22,4 +22,4 @@ export async function finishOidc(config:Config):Promise<string|null>{
  if(!r.ok)throw Error('OIDC exchange failed');const data=await r.json();if(data.connected!==true)throw Error('Invalid session');return 'session';
 }
 
-export async function endOidc(){const r=await fetch('/api/v1/oidc/logout',{method:'POST'});if(!r.ok)throw Error('Logout failed');}
+export async function endOidc(global=false){const r=await fetch('/api/v1/oidc/logout'+(global?'?global=1':''),{method:'POST'});if(!r.ok)throw Error('Logout failed');const d=await r.json();if(global&&typeof d.logoutUrl==='string'){const c=await oidcConfig();const url=new URL(d.logoutUrl);if(c.enabled&&url.href.startsWith(c.issuer+'/protocol/openid-connect/logout?'))location.assign(url.href);}}

@@ -40,7 +40,13 @@ final readonly class OidcConfigController
  #[Route('/api/v1/oidc/logout',methods:['POST'])]
  public function logout(Request $r):JsonResponse{
   if($r->headers->get('Origin')!=='https://bro-world.de')return new JsonResponse(['error'=>'forbidden'],403,['Cache-Control'=>'no-store']);
-  $response=new JsonResponse(['connected'=>false],200,['Cache-Control'=>'no-store']);
+  $config=$this->oidc->config();
+  $global=$r->query->getBoolean('global',false);
+  $url=null;
+  if($global&&$config['enabled']){
+   $url=$config['issuer'].'/protocol/openid-connect/logout?'.http_build_query(['client_id'=>$config['clientId'],'post_logout_redirect_uri'=>'https://bro-world.de/admin/'],'','&',PHP_QUERY_RFC3986);
+  }
+  $response=new JsonResponse(['connected'=>false,'logoutUrl'=>$url],200,['Cache-Control'=>'no-store']);
   $this->session->revoke($r);
   $response->headers->setCookie($this->session->clear());return $response;
  }

@@ -10,7 +10,7 @@ final readonly class OidcSession
  public const NAME='__Host-bw-enterprise';
  public function __construct(private Connection $db,#[Autowire('%kernel.secret%')]private string $secret,private ?OidcRefresh $refreshService=null){}
  private function key():string{return hash('sha256','enterprise-session-store-v2:'.$this->secret,true);}
- private function hash(Request $r):?string{
+ public function hash(Request $r):?string{
   $v=$r->cookies->get(self::NAME);return is_string($v)&&preg_match('/^[a-f0-9]{64}$/D',$v)?hash('sha256',$v):null;
  }
  public function cookie(string $token,int $expires,string $actor,?string $refresh=null):Cookie{

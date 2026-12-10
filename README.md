@@ -105,3 +105,6 @@ MySQL `cms_session` stores hashed opaque identifiers and encrypted access tokens
 
 ## Automatic OIDC refresh candidate
 Server-side encrypted refresh credentials, proactive refresh within 60 seconds of access-token expiry, MySQL row lock serializes refresh and logout, refreshed identity revalidated against original actor, local idle limit 30 minutes and absolute cap 8 hours. No background browser polling. Refresh failure deletes the local session and requires login; transient IdP outages also require login. Existing sessions without refresh credentials remain short-lived. Migration required. Real Keycloak refresh integration and concurrency testing remain pending.
+
+## Enterprise session management
+Security & Identity lists active local CMS sessions with idle expiry, current-session indicator and revocation. Admins can revoke all listed local sessions; other users only their own. Explicit Enterprise SSO logout uses the configured realm end-session endpoint after local revocation; configure the exact post-logout redirect URI in Keycloak. No ID token hint is retained, so Keycloak confirmation may appear. This does not revoke all realm sessions or disable accounts. CI adds access checks; actual Keycloak browser validation remains pending.

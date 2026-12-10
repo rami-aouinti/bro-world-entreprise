@@ -87,3 +87,10 @@ jobs:
           curl -fsS -X PUT -H "Authorization: Bearer $CMS_ADMIN_TOKEN" -H 'Content-Type: application/json' -d "$PAGE_BODY" http://127.0.0.1:8080/api/admin/pages/en/home
           test "$(curl -s -o /dev/null -w '%{http_code}' -X PUT -H "Authorization: Bearer $CMS_ADMIN_TOKEN" -H 'Content-Type: application/json' -d "$PAGE_BODY" http://127.0.0.1:8080/api/admin/pages/en/home)" = 409
           php bin/console cms:pages:export --no-ansi | python3 -c 'import json,sys; assert json.load(sys.stdin)["items"][0]["settings"]["title"]=="New homepage"'
+          test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8080/api/admin/navigation)" = 401
+          curl -fsS -H "Authorization: Bearer $CMS_ADMIN_TOKEN" http://127.0.0.1:8080/api/admin/navigation | python3 -c 'import json,sys; assert len(json.load(sys.stdin)["items"])==3'
+          NAV_BODY='{"settings":{"header":[{"target":"solutions","label":"Explore"}],"footer":[{"target":"about","label":"About"}],"products":["crm","commerce"],"tagline":"Digital","showGithub":true},"revision":0,"publish":true}'
+          test "$(curl -s -o /dev/null -w '%{http_code}' -X PUT -H "Authorization: Bearer $VIEWER_TOKEN" -H 'Content-Type: application/json' -d "$NAV_BODY" http://127.0.0.1:8080/api/admin/navigation/en/navigation)" = 403
+          curl -fsS -X PUT -H "Authorization: Bearer $CMS_ADMIN_TOKEN" -H 'Content-Type: application/json' -d "$NAV_BODY" http://127.0.0.1:8080/api/admin/navigation/en/navigation
+          test "$(curl -s -o /dev/null -w '%{http_code}' -X PUT -H "Authorization: Bearer $CMS_ADMIN_TOKEN" -H 'Content-Type: application/json' -d "$NAV_BODY" http://127.0.0.1:8080/api/admin/navigation/en/navigation)" = 409
+          php bin/console cms:navigation:export --no-ansi | python3 -c 'import json,sys; assert json.load(sys.stdin)["items"][0]["settings"]["products"]==["crm","commerce"]'

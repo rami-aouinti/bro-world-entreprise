@@ -18,6 +18,7 @@ jobs:
       - run: npm run test:appearance
       - run: npm run test:brand
       - run: npm run test:pages
+      - run: npm run test:navigation
       - run: npm run typecheck
       - run: npm run build
       - uses: actions/upload-artifact@v4

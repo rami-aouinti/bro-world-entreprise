@@ -1,0 +1,146 @@
+{
+  "en/navigation": {
+    "header": [
+      {
+        "target": "solutions",
+        "label": "Solutions"
+      },
+      {
+        "target": "technology",
+        "label": "Technology"
+      },
+      {
+        "target": "about",
+        "label": "About"
+      },
+      {
+        "target": "resources",
+        "label": "Resources"
+      }
+    ],
+    "footer": [
+      {
+        "target": "solutions",
+        "label": "Solutions"
+      },
+      {
+        "target": "technology",
+        "label": "Technology"
+      },
+      {
+        "target": "about",
+        "label": "About"
+      },
+      {
+        "target": "resources",
+        "label": "Resources"
+      }
+    ],
+    "products": [
+      "commerce",
+      "shopware",
+      "crm",
+      "workspace",
+      "helpdesk",
+      "connect"
+    ],
+    "tagline": "Digital solutions & software engineering",
+    "showGithub": true
+  },
+  "de/navigation": {
+    "header": [
+      {
+        "target": "solutions",
+        "label": "Lösungen"
+      },
+      {
+        "target": "technology",
+        "label": "Technologie"
+      },
+      {
+        "target": "about",
+        "label": "Über uns"
+      },
+      {
+        "target": "resources",
+        "label": "Ressourcen"
+      }
+    ],
+    "footer": [
+      {
+        "target": "solutions",
+        "label": "Lösungen"
+      },
+      {
+        "target": "technology",
+        "label": "Technologie"
+      },
+      {
+        "target": "about",
+        "label": "Über uns"
+      },
+      {
+        "target": "resources",
+        "label": "Ressourcen"
+      }
+    ],
+    "products": [
+      "commerce",
+      "shopware",
+      "crm",
+      "workspace",
+      "helpdesk",
+      "connect"
+    ],
+    "tagline": "Digitale Lösungen & Softwareentwicklung",
+    "showGithub": true
+  },
+  "fr/navigation": {
+    "header": [
+      {
+        "target": "solutions",
+        "label": "Solutions"
+      },
+      {
+        "target": "technology",
+        "label": "Technologies"
+      },
+      {
+        "target": "about",
+        "label": "À propos"
+      },
+      {
+        "target": "resources",
+        "label": "Ressources"
+      }
+    ],
+    "footer": [
+      {
+        "target": "solutions",
+        "label": "Solutions"
+      },
+      {
+        "target": "technology",
+        "label": "Technologies"
+      },
+      {
+        "target": "about",
+        "label": "À propos"
+      },
+      {
+        "target": "resources",
+        "label": "Ressources"
+      }
+    ],
+    "products": [
+      "commerce",
+      "shopware",
+      "crm",
+      "workspace",
+      "helpdesk",
+      "connect"
+    ],
+    "tagline": "Solutions digitales & ingénierie logicielle",
+    "showGithub": true
+  }
+}

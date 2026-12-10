@@ -75,3 +75,8 @@ jobs:
           curl -fsS -X PUT -H "Authorization: Bearer $CMS_ADMIN_TOKEN" -H 'Content-Type: application/json' -d "$APPEARANCE" http://127.0.0.1:8080/api/admin/appearance | python3 -c 'import json,sys; assert json.load(sys.stdin)["revision"] == 1'
           test "$(curl -s -o /dev/null -w '%{http_code}' -X PUT -H "Authorization: Bearer $CMS_ADMIN_TOKEN" -H 'Content-Type: application/json' -d "$APPEARANCE" http://127.0.0.1:8080/api/admin/appearance)" = 409
           php bin/console cms:appearance:export --no-ansi | python3 -c 'import json,sys; assert json.load(sys.stdin)["settings"]["primary"] == "#123456"'
+          test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8080/api/admin/brand)" = 401
+          BRAND_BODY=$(printf '{"mediaId":"%s"}' "$MEDIA_ID")
+          test "$(curl -s -o /dev/null -w '%{http_code}' -X PUT -H "Authorization: Bearer $VIEWER_TOKEN" -H 'Content-Type: application/json' -d "$BRAND_BODY" http://127.0.0.1:8080/api/admin/brand/brand)" = 403
+          curl -fsS -X PUT -H "Authorization: Bearer $CMS_ADMIN_TOKEN" -H 'Content-Type: application/json' -d "$BRAND_BODY" http://127.0.0.1:8080/api/admin/brand/brand
+          php bin/console cms:brand:export --no-ansi | python3 -c 'import json,sys,hashlib,base64; a=json.load(sys.stdin)["items"]; assert len(a)==1 and a[0]["slot"]=="brand"; assert hashlib.sha256(base64.b64decode(a[0]["data"])).hexdigest()==a[0]["sha256"]'

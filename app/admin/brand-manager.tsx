@@ -1,0 +1,12 @@
+'use client';
+import {useEffect,useState} from 'react';
+import {Alert,Button,Card,CardContent,MenuItem,Stack,TextField,Typography} from '@mui/material';
+type Media={id:string;name:string;folder:string};
+export function BrandManager({token}:{token:string}){
+ const [slots,setSlots]=useState<string[]>([]),[media,setMedia]=useState<Media[]>([]),[values,setValues]=useState<Record<string,string>>({}),[error,setError]=useState(''),[notice,setNotice]=useState(''),[busy,setBusy]=useState(false);
+ const headers={Authorization:'Bearer '+token};
+ async function load(){setBusy(true);setError('');try{const [a,b]=await Promise.all([fetch('/api/admin/brand',{headers,cache:'no-store'}),fetch('/api/admin/media',{headers,cache:'no-store'})]);if(!a.ok||!b.ok)throw Error('Unable to load brand assets');const data=await a.json();setSlots(data.slots);setValues(Object.fromEntries(data.assignments.map((x:{slot:string;media_id:string})=>[x.slot,x.media_id])));setMedia((await b.json()).items)}catch(e){setError(e instanceof Error?e.message:'Load failed')}finally{setBusy(false)}}
+ useEffect(()=>{void load()},[token]);
+ async function save(slot:string){setBusy(true);setError('');setNotice('');try{const r=await fetch('/api/admin/brand/'+slot,{method:'PUT',headers:{...headers,'Content-Type':'application/json'},body:JSON.stringify({mediaId:values[slot]||null})});if(!r.ok)throw Error('Publication failed ('+r.status+')');setNotice('Assignment saved. Export and rebuild to activate on the public site.')}catch(e){setError(e instanceof Error?e.message:'Save failed')}finally{setBusy(false)}}
+ return <Stack spacing={2}><Typography variant="h4" fontWeight={800}>Brand manager</Typography><Alert severity="warning">Assign only images intended for public publication. Only administrators can save assignments.</Alert>{error&&<Alert severity="error">{error}</Alert>}{notice&&<Alert severity="success">{notice}</Alert>}<div className="media-grid">{slots.map(slot=><Card key={slot}><CardContent><Stack spacing={2}><Typography fontWeight={700}>{slot}</Typography><TextField select label="Media asset" value={values[slot]||''} onChange={e=>setValues({...values,[slot]:e.target.value})}><MenuItem value="">Default / none</MenuItem>{media.map(m=><MenuItem key={m.id} value={m.id}>{m.folder?m.folder+'/':''}{m.name}</MenuItem>)}</TextField><Button variant="contained" disabled={busy} onClick={()=>void save(slot)}>Save assignment</Button></Stack></CardContent></Card>)}</div><Button onClick={()=>void load()} disabled={busy}>Reload</Button></Stack>
+}

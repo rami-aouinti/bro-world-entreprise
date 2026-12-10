@@ -10,7 +10,9 @@
     "test:publishing": "node --test scripts/publishing.test.mjs",
     "cms:prepare": "node scripts/prepare-cms.mjs",
     "cms:appearance": "node scripts/prepare-appearance.mjs",
-    "test:appearance": "node --test scripts/appearance.test.mjs"
+    "test:appearance": "node --test scripts/appearance.test.mjs",
+    "cms:brand": "node scripts/prepare-brand.mjs",
+    "test:brand": "node --test scripts/brand.test.mjs"
   },
   "dependencies": {
     "next": "^16.0.0",

@@ -12,3 +12,5 @@
 .language-picker{display:flex;align-items:center;gap:3px;border:1px solid var(--line);border-radius:10px;padding:3px}.language-picker a{padding:5px 7px;font-size:11px;font-weight:700;color:var(--muted);border-radius:6px}.language-picker a[aria-current=page]{background:var(--accent);color:var(--bg)}@media(max-width:1100px){.nav{gap:12px}.nav-actions,.links{gap:12px}.nav-cta{display:none}}@media(max-width:540px){.brand small{display:none}.brand{font-size:12px;gap:6px}.logo{width:34px;height:34px}.language-picker a{padding:4px}.nav-actions{gap:4px}}
 
 body{font-family:var(--brand-font,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif)}.primary,.logo{background:linear-gradient(135deg,var(--brand-primary,#185bd0),var(--brand-secondary,#007d83))}.primary,.secondary,.icon-btn{border-radius:var(--brand-radius,12px)}.solution{border-radius:calc(var(--brand-radius,12px) + 8px)}
+
+.logo img,.product-mark img{width:100%;height:100%;object-fit:contain;border-radius:inherit}.brand-hero{width:100%;max-height:420px;object-fit:contain;border-radius:var(--brand-radius,12px)}

@@ -1,0 +1,10 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
+import {validateBrand} from './prepare-brand.mjs';
+const bytes=Buffer.from('89504e470d0a1a0a','hex');
+const item={slot:'brand',mime:'image/png',alt:'Logo',data:bytes.toString('base64'),sha256:createHash('sha256').update(bytes).digest('hex')};
+test('accepts empty brand snapshot',()=>assert.deepEqual(validateBrand({schemaVersion:1,items:[]}),[]));
+test('accepts matching signature and checksum',()=>assert.equal(validateBrand({schemaVersion:1,items:[item]})[0].slot,'brand'));
+test('rejects duplicate slots and unknown paths',()=>{assert.throws(()=>validateBrand({schemaVersion:1,items:[item,item]}));assert.throws(()=>validateBrand({schemaVersion:1,items:[{...item,slot:'../bad'}]}))});
+test('rejects wrong checksum or MIME',()=>{assert.throws(()=>validateBrand({schemaVersion:1,items:[{...item,sha256:'bad'}]}));assert.throws(()=>validateBrand({schemaVersion:1,items:[{...item,mime:'image/svg+xml'}]}))});

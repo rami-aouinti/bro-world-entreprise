@@ -14,7 +14,7 @@ final class RecordOperationCommand extends Command
  protected function configure():void{$this->addArgument('kind',InputArgument::REQUIRED)->addArgument('status',InputArgument::REQUIRED)->addArgument('reference',InputArgument::REQUIRED);}
  protected function execute(InputInterface $input,OutputInterface $output):int{
   $kind=$input->getArgument('kind');$status=$input->getArgument('status');$reference=$input->getArgument('reference');
-  if(!in_array($kind,['backup','notifications','purge','static_release','static_rollback'],true)||!in_array($status,['success','failure'],true)||!preg_match('/^[A-Za-z0-9._-]{1,100}$/D',$reference))return Command::INVALID;
+  if(!in_array($kind,['backup','notifications','purge','sessions','static_release','static_rollback'],true)||!in_array($status,['success','failure'],true)||!preg_match('/^[A-Za-z0-9._-]{1,100}$/D',$reference))return Command::INVALID;
   $this->db->insert('cms_operation',['kind'=>$kind,'status'=>$status,'reference'=>$reference,'created_at'=>gmdate('Y-m-d H:i:s')]);
   $this->db->executeStatement('DELETE FROM cms_operation WHERE created_at < UTC_TIMESTAMP() - INTERVAL 180 DAY');
   $output->writeln('Operation recorded');return Command::SUCCESS;

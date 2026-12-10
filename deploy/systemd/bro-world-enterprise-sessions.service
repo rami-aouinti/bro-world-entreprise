@@ -1,0 +1,12 @@
+[Unit]
+Description=Remove expired Enterprise CMS sessions
+After=docker.service
+Requires=docker.service
+[Service]
+Type=oneshot
+WorkingDirectory=/opt/projects/bro-world-entreprise
+Environment=CMS_ENV_FILE=/etc/bro-world-enterprise/compact.env
+Environment=BACKUP_DIR=/root/enterprise-backups/data
+ExecStart=/bin/bash deploy/maintenance-compact.sh sessions
+UMask=0077
+TimeoutStartSec=5min

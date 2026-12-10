@@ -1,0 +1,14 @@
+[Unit]
+Description=Bro World Enterprise compact backup (API maintenance window)
+After=docker.service
+Requires=docker.service
+[Service]
+Type=oneshot
+WorkingDirectory=/opt/projects/bro-world-entreprise
+Environment=CMS_ENV_FILE=/etc/bro-world-enterprise/compact.env
+Environment=BACKUP_DIR=/root/enterprise-backups/data
+ExecStart=/bin/bash deploy/backup-compact.sh
+UMask=0077
+Nice=10
+IOSchedulingClass=idle
+TimeoutStartSec=30min

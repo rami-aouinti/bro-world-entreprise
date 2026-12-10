@@ -28,6 +28,16 @@ jobs:
           docker compose -f compose.compact.yaml exec -T cms php bin/console cms:content:seed --publish --no-interaction
           curl --retry 20 --retry-connrefused --retry-delay 2 -fsS http://127.0.0.1:8195/health/ready
           curl -fsS http://127.0.0.1:8195/api/v1/en/solutions | python3 -c 'import json,sys; assert len(json.load(sys.stdin)["items"])==6'
+      - name: Verify compact backup
+        run: |
+          for f in deploy/*compact.sh; do bash -n "$f"; done
+          touch /tmp/enterprise-ci.env
+          CMS_ENV_FILE=/tmp/enterprise-ci.env BACKUP_DIR=/tmp/enterprise-ci-backups bash deploy/backup-compact.sh
+          b=$(find /tmp/enterprise-ci-backups -mindepth 1 -maxdepth 1 -type d | head -1)
+          (cd "$b"; sha256sum -c SHA256SUMS)
+          gzip -dc "$b/database.sql.gz" | grep -F 'CREATE TABLE `solution_content`' >/dev/null
+          CMS_ENV_FILE=/tmp/enterprise-ci.env BACKUP_DIR=/tmp/enterprise-ci-backups bash deploy/maintenance-compact.sh sessions
+          curl -fsS http://127.0.0.1:8195/health/ready
       - if: always()
         run: |
           docker compose -f compose.compact.yaml logs --tail=80 || true

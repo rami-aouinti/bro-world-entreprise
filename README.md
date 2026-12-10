@@ -108,3 +108,6 @@ Server-side encrypted refresh credentials, proactive refresh within 60 seconds o
 
 ## Enterprise session management
 Security & Identity lists active local CMS sessions with idle expiry, current-session indicator and revocation. Admins can revoke all listed local sessions; other users only their own. Explicit Enterprise SSO logout uses the configured realm end-session endpoint after local revocation; configure the exact post-logout redirect URI in Keycloak. No ID token hint is retained, so Keycloak confirmation may appear. This does not revoke all realm sessions or disable accounts. CI adds access checks; actual Keycloak browser validation remains pending.
+
+## Compact backup candidate
+See `deploy/COMPACT-BACKUP.md`. Database-only dump and media archive, private checksums, 14-day retention, shared maintenance lock, optional systemd daily backup and hourly session cleanup. Backup deliberately pauses only Enterprise API containers; public static content remains available. No automatic timer installation, offsite encryption or complete restore rehearsal yet.

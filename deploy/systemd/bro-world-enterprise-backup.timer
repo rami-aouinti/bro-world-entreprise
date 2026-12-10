@@ -1,0 +1,7 @@
+[Unit]
+Description=Daily Enterprise backup
+[Timer]
+OnCalendar=*-*-* 04:15:00
+Persistent=false
+[Install]
+WantedBy=timers.target

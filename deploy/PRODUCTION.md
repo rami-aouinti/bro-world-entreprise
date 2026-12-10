@@ -32,3 +32,6 @@ After all content is explicitly published, freeze CMS publication during export.
 
 ## First activation checklist
 Run read-only preflight and review existing workloads. For a fresh isolated database only, generate a new private environment using `CMS_ENV_FILE=/absolute/private/enterprise.env bash deploy/init-production-env.sh`. Never regenerate credentials for existing volumes. Verify the exact commit's three CI results, including the end-to-end CMS candidate artifact. CI candidate contains demo seed content and default branding only; do not use it as a substitute for exporting later production edits. Use the private config and start the isolated stack, then migrate and inspect readiness. Obtain approved initial content before running `cms:content:seed --publish`. Configure Plesk only after checking subscription ownership, current root, symlink permissions, and existing custom proxy rules. After activation run `bash deploy/verify-public.sh`. Keep contact disabled and email sandbox until the legal and operational review. No automatic production changes are performed.
+
+## Compact mode maintenance
+Use `deploy/COMPACT-BACKUP.md` instead of standalone backup/maintenance scripts for the shared MySQL architecture. Review and test before installing timers. Coordinate deployment and manual CLI writes with the backup maintenance window.

@@ -120,3 +120,6 @@ See deploy/monitoring/README.md for the private aggregate metrics listener, Prom
 
 ## Publishing center
 Admin-only release request queue, cancellation and operator-controlled build/deploy state. See deploy/PUBLISHING.md. Actual snapshot export, off-host build and controlled deployment are still operator-triggered; no web-accessible shell execution or automatic production runner.
+
+## Isolated disaster recovery rehearsal
+See deploy/COMPACT-BACKUP.md and deploy/rehearse-restore.sh. Restore trusted backup into disposable network-isolated MySQL and temporary media storage, verify critical tables, disable restored credentials, clean up. CI checks the restored seeded content count. Production recovery and per-file media reconciliation remain separate validation steps.

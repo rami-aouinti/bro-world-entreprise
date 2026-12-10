@@ -1,0 +1,37 @@
+name: Production Smoke CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      CMS_APP_SECRET: ci-only-secret
+      CMS_DB_PASSWORD: ci-pass
+      CMS_DB_ROOT_PASSWORD: ci-root
+      CMS_DATABASE_URL: mysql://enterprise:ci-pass@database:3306/enterprise?serverVersion=8.4
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          bash -n deploy/*.sh
+          docker compose -f compose.production.yaml config --quiet
+          docker compose -f compose.production.yaml up -d --build
+          docker compose -f compose.production.yaml exec -T cms php bin/console doctrine:migrations:migrate --no-interaction
+          curl --retry 20 --retry-connrefused --retry-delay 2 -fsS http://127.0.0.1:8195/health/ready
+          curl -fsS http://127.0.0.1:8195/api/v1/en/solutions
+          test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8195/api/admin/solutions)" = 401
+          test "$(curl -s -o /dev/null -w '%{http_code}' -H 'Content-Type: application/json' -d '{}' http://127.0.0.1:8195/api/v1/contact)" = 503
+          test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8195/.env)" = 404
+      - run: |
+          mkdir -p /tmp/bw-build/admin
+          touch /tmp/bw-build/index.html /tmp/bw-build/admin/index.html /tmp/bw-build/sitemap.xml
+          RELEASE_ROOT=/tmp/bw-release BUILD_DIR=/tmp/bw-build RELEASE_ID=one bash deploy/activate-static.sh
+          RELEASE_ROOT=/tmp/bw-release BUILD_DIR=/tmp/bw-build RELEASE_ID=two bash deploy/activate-static.sh
+          RELEASE_ROOT=/tmp/bw-release bash deploy/rollback-static.sh
+          test "$(readlink /tmp/bw-release/current)" = releases/one
+      - if: always()
+        run: docker compose -f compose.production.yaml logs --tail=80 && docker compose -f compose.production.yaml down -v

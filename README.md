@@ -27,3 +27,15 @@ The React application now uses Material UI 7, Emotion SSR cache integration, sha
 
 ## International platform
 English root routes and static German/French routes under `/de/` and `/fr/`. Localized overview and product copy, shared language navigation, canonical/hreflang on localized pages, multilingual sitemap and robots.txt. Localized technology/about/resources pages are intentionally shorter than English counterparts. HTML root language is updated client-side; localized content wrapper has server-rendered lang. Legal pages and full translation parity remain pending.
+
+## CMS foundation (development only)
+Symfony 7.4 / PHP 8.4, Doctrine ORM and isolated MySQL 8.4. The frontend remains static and is not connected yet. Public read-only API exposes published solution content only: GET /api/v1/{locale}/solutions and GET /api/v1/{locale}/solutions/{slug}; health endpoints /health/live and /health/ready. No anonymous write endpoints.
+
+For local testing set CMS_APP_SECRET, CMS_DB_PASSWORD, CMS_DB_ROOT_PASSWORD and CMS_DATABASE_URL (mysql://enterprise:URL_ENCODED_PASSWORD@database:3306/enterprise?serverVersion=8.4) in your shell or ignored .env file, then run:
+
+```sh
+docker compose -p bro-world-enterprise-cms -f compose.cms.yaml up -d --build
+docker compose -p bro-world-enterprise-cms -f compose.cms.yaml exec cms php bin/console doctrine:migrations:migrate --no-interaction
+curl -fsS http://127.0.0.1:8195/health/ready
+```
+The PHP built-in server is for local smoke testing only, not production. Before launch: lock dependencies, production PHP-FPM web server, authentication and authorization, admin CRUD, API Platform/OpenAPI, fixtures, frontend publishing integration, security tests and backup policy. No real credentials are committed.

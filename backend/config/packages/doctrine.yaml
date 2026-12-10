@@ -1,0 +1,10 @@
+doctrine:
+  dbal:
+    url: '%env(resolve:DATABASE_URL)%'
+    server_version: '8.4'
+  orm:
+    mappings:
+      App:
+        type: attribute
+        dir: '%kernel.project_dir%/src/Entity'
+        prefix: App\Entity

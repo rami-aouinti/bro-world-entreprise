@@ -18,3 +18,6 @@ The supplied Vuetify Material Dashboard PRO SCSS is retained in design-reference
 
 ## Scope
 Initial English homepage, product overview, technology section, navigation and persistent theme. Product availability and legal business identity must be verified before launch. No backend, contact collection, analytics or production deployment yet. Next steps: localized routes, product details, legal pages, accessible design review, MUI integration and deployment pipeline. Generate and commit a lockfile after dependency validation.
+
+## Corporate experience
+The shared navigation provides a solution mega menu and the catalog at `/solutions/`. Six statically generated detail pages use a single typed catalog. Status labels distinguish public projects from solution areas. TypeScript skips external declaration-file checking to avoid the Next.js URLPattern dependency declaration mismatch; application source remains strict.

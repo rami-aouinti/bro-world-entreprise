@@ -22,7 +22,11 @@ jobs:
             sleep 2
           done
           docker exec shared-mysql mysql -uenterprise -pci-pass -Denterprise -e 'SELECT 1'
+          # Reproduce restrictive production checkout permissions before building.
+          chmod -R go-rwx backend
           docker compose -f compose.compact.yaml up -d --build
+          docker compose -f compose.compact.yaml exec -T cms test -r /app/config/packages/doctrine.yaml
+          docker compose -f compose.compact.yaml exec -T cms test -r /app/src/Kernel.php
           docker compose -f compose.compact.yaml exec -T cms php bin/console doctrine:migrations:migrate --no-interaction
           docker compose -f compose.compact.yaml exec -T cms php bin/console doctrine:schema:validate
           docker compose -f compose.compact.yaml exec -T cms php bin/console cms:content:seed --publish --no-interaction

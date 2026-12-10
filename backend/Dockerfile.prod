@@ -6,9 +6,11 @@ WORKDIR /app
 COPY composer.json ./
 RUN COMPOSER_ALLOW_SUPERUSER=1 composer install --no-interaction --prefer-dist --no-dev --no-scripts
 COPY . .
+# A deployment checkout may use umask 077; keep code root-owned but readable by PHP-FPM.
+RUN chmod -R a+rX /app
 RUN COMPOSER_ALLOW_SUPERUSER=1 composer dump-autoload --no-dev --optimize && mkdir -p var/cache var/log var/media && chown -R www-data:www-data var
-COPY deploy/php-production.ini /usr/local/etc/php/conf.d/zz-production.ini
-COPY deploy/fpm-pool.conf /usr/local/etc/php-fpm.d/zz-production.conf
+COPY --chmod=0644 deploy/php-production.ini /usr/local/etc/php/conf.d/zz-production.ini
+COPY --chmod=0644 deploy/fpm-pool.conf /usr/local/etc/php-fpm.d/zz-production.conf
 USER www-data
 EXPOSE 9000
 CMD ["php-fpm","-F"]

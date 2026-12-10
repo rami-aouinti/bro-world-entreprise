@@ -114,3 +114,6 @@ See `deploy/COMPACT-BACKUP.md`. Database-only dump and media archive, private ch
 
 ## Controlled compact deployment
 See deploy/COMPACT-DEPLOYMENT.md. Operator-approved exact main SHA, four CI gates, real production snapshot candidate, previous CMS image and static backup, compact data backup, migrations and public smoke tests. No automatic database rollback, atomic Plesk activation, or unattended deployment yet. Freeze writes and build frontend off VPS.
+
+## Optional Enterprise monitoring
+See deploy/monitoring/README.md for the private aggregate metrics listener, Prometheus job, alert rules and Grafana dashboard. No new persistent monitoring service. Shared network trust is required; HTTP request metrics and resource exporters remain future work.

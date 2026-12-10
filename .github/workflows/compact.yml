@@ -38,6 +38,14 @@ jobs:
           gzip -dc "$b/database.sql.gz" | grep -F 'CREATE TABLE `solution_content`' >/dev/null
           CMS_ENV_FILE=/tmp/enterprise-ci.env BACKUP_DIR=/tmp/enterprise-ci-backups bash deploy/maintenance-compact.sh sessions
           curl -fsS http://127.0.0.1:8195/health/ready
+      - name: Verify private metrics
+        run: |
+          docker compose -f compose.compact.yaml -f compose.monitoring.yaml up -d --no-deps gateway
+          docker run --rm --network bro-world-platform_default --entrypoint sh nginx:stable-alpine -c 'wget -qO- http://enterprise-metrics:9185/metrics' > /tmp/enterprise-metrics.txt
+          grep -Fx 'bro_world_enterprise_database_up 1' /tmp/enterprise-metrics.txt
+          grep -Fx 'bro_world_enterprise_content_published 18' /tmp/enterprise-metrics.txt
+          test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8195/internal/metrics)" = 404
+          test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8195/metrics)" = 404
       - if: always()
         run: |
           docker compose -f compose.compact.yaml logs --tail=80 || true

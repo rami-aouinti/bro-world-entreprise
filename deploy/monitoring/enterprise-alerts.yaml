@@ -1,0 +1,24 @@
+groups:
+  - name: bro-world-enterprise
+    rules:
+      - alert: EnterpriseMetricsUnavailable
+        expr: up{job="bro-world-enterprise"} == 0
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: Enterprise metrics scrape unavailable
+      - alert: EnterpriseBackupOverdue
+        expr: time() - bro_world_enterprise_backup_last_success_timestamp_seconds{job="bro-world-enterprise"} > 93600
+        for: 15m
+        labels:
+          severity: warning
+        annotations:
+          summary: No successful Enterprise backup recorded within 26 hours
+      - alert: EnterpriseNotificationsFailed
+        expr: bro_world_enterprise_notifications_failed{job="bro-world-enterprise"} > 0
+        for: 15m
+        labels:
+          severity: warning
+        annotations:
+          summary: Failed Enterprise notifications exist

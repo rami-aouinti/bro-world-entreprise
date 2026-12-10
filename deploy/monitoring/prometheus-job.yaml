@@ -1,0 +1,8 @@
+# Merge under scrape_configs in the existing Prometheus configuration.
+# Do not replace the existing configuration.
+- job_name: bro-world-enterprise
+  scrape_interval: 60s
+  scrape_timeout: 10s
+  metrics_path: /metrics
+  static_configs:
+    - targets: ['enterprise-metrics:9185']

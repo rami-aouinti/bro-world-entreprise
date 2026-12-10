@@ -1,0 +1,10 @@
+# Optional overlay for compact mode only; no host metrics port.
+services:
+  gateway:
+    volumes:
+      - ./deploy/nginx-metrics.conf:/etc/nginx/conf.d/metrics.conf:ro
+    networks:
+      default:
+      shared_database:
+        aliases:
+          - enterprise-metrics

@@ -2,13 +2,14 @@
 declare(strict_types=1);
 namespace App\Controller;
 use Doctrine\DBAL\Connection;
+use App\Notification\NotificationOutbox;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\Routing\Attribute\Route;
 final readonly class ContactController
 {
- public function __construct(private Connection $db,#[Autowire('%kernel.secret%')] private string $secret,#[Autowire('%env(bool:CMS_CONTACT_ENABLED)%')] private bool $enabled){}
+ public function __construct(private Connection $db,private NotificationOutbox $outbox,#[Autowire('%kernel.secret%')] private string $secret,#[Autowire('%env(bool:CMS_CONTACT_ENABLED)%')] private bool $enabled){}
  private function json(array $data,int $status):JsonResponse{return new JsonResponse($data,$status,['Cache-Control'=>'no-store']);}
  #[Route('/api/v1/contact',methods:['POST'])]
  public function submit(Request $r):JsonResponse{
@@ -25,6 +26,7 @@ final readonly class ContactController
    $hits=(int)$this->db->fetchOne('SELECT hits FROM cms_contact_limit WHERE bucket=? AND window_start=?',[$bucket,$window]);
    if($hits>5)return $this->json(['error'=>'rate_limited'],429);
    $this->db->insert('cms_lead',['locale'=>$d['locale'],'kind'=>$d['kind'],'name'=>trim($d['name']),'email'=>trim($d['email']),'message'=>trim($d['message']),'status'=>'new','created_at'=>gmdate('Y-m-d H:i:s')]);
+   $this->outbox->enqueue((int)$this->db->lastInsertId());
    return $this->json(['accepted'=>true],202);
   });
  }

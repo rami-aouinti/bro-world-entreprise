@@ -19,7 +19,8 @@
     "symfony/var-exporter": "7.4.*",
     "ext-mbstring": "*",
     "ext-gd": "*",
-    "ext-fileinfo": "*"
+    "ext-fileinfo": "*",
+    "symfony/mailer": "7.4.*"
   },
   "autoload": {
     "psr-4": {

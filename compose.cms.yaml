@@ -4,6 +4,10 @@ services:
     environment:
       APP_ENV: prod
       APP_DEBUG: "0"
+      CMS_MAIL_MODE: ${CMS_MAIL_MODE:-sandbox}
+      CMS_MAILER_DSN: ${CMS_MAILER_DSN:-null://null}
+      CMS_MAIL_FROM: ${CMS_MAIL_FROM:-}
+      CMS_MAIL_ADMIN: ${CMS_MAIL_ADMIN:-}
       CMS_CONTACT_ENABLED: ${CMS_CONTACT_ENABLED:-0}
       APP_SECRET: ${CMS_APP_SECRET:?Set CMS_APP_SECRET}
       DATABASE_URL: ${CMS_DATABASE_URL:?Set CMS_DATABASE_URL}

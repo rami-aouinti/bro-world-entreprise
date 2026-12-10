@@ -1,0 +1,122 @@
+{
+  "en/home": {
+    "title": "Engineering a more connected world.",
+    "description": "Discover an ecosystem of software solutions for digital commerce, business operations and connected experiences.",
+    "ctaLabel": "",
+    "ctaTarget": "solutions",
+    "seoTitle": "",
+    "seoDescription": ""
+  },
+  "en/solutions": {
+    "title": "Explore our solutions.",
+    "description": "Discover our projects and solution areas across commerce, business and integration.",
+    "ctaLabel": "",
+    "ctaTarget": "solutions",
+    "seoTitle": "",
+    "seoDescription": ""
+  },
+  "en/technology": {
+    "title": "Architecture that connects.",
+    "description": "We design around clear interfaces, modularity and maintainability. The reference architecture illustrates our engineering direction; individual projects use different stacks.",
+    "ctaLabel": "",
+    "ctaTarget": "solutions",
+    "seoTitle": "",
+    "seoDescription": ""
+  },
+  "en/about": {
+    "title": "Technology with purpose.",
+    "description": "Bro World is an independent software project ecosystem exploring practical digital solutions across commerce, business operations and integration.",
+    "ctaLabel": "",
+    "ctaTarget": "solutions",
+    "seoTitle": "",
+    "seoDescription": ""
+  },
+  "en/resources": {
+    "title": "Explore our engineering projects.",
+    "description": "Source code and project documentation are available through our public GitHub repositories where published.",
+    "ctaLabel": "",
+    "ctaTarget": "solutions",
+    "seoTitle": "",
+    "seoDescription": ""
+  },
+  "de/home": {
+    "title": "Wir gestalten eine vernetzte digitale Welt.",
+    "description": "Entdecken Sie ein Ökosystem von Softwarelösungen für digitalen Handel, Geschäftsprozesse und vernetzte Erlebnisse.",
+    "ctaLabel": "",
+    "ctaTarget": "solutions",
+    "seoTitle": "",
+    "seoDescription": ""
+  },
+  "de/solutions": {
+    "title": "Entdecken Sie unsere Lösungen.",
+    "description": "Entdecken Sie unsere Softwareprojekte.",
+    "ctaLabel": "",
+    "ctaTarget": "solutions",
+    "seoTitle": "",
+    "seoDescription": ""
+  },
+  "de/technology": {
+    "title": "Architektur, die verbindet.",
+    "description": "Klare Schnittstellen, modulare Dienste und wartbare Software bilden die Grundlage unserer technischen Arbeit.",
+    "ctaLabel": "",
+    "ctaTarget": "solutions",
+    "seoTitle": "",
+    "seoDescription": ""
+  },
+  "de/about": {
+    "title": "Technologie mit einem Ziel.",
+    "description": "Bro World ist ein unabhängiges Ökosystem von Softwareprojekten für Handel, Geschäftsprozesse und Integration.",
+    "ctaLabel": "",
+    "ctaTarget": "solutions",
+    "seoTitle": "",
+    "seoDescription": ""
+  },
+  "de/resources": {
+    "title": "Ressourcen für Entwickler",
+    "description": "Entdecken Sie unsere öffentlichen Engineering-Projekte auf GitHub.",
+    "ctaLabel": "",
+    "ctaTarget": "solutions",
+    "seoTitle": "",
+    "seoDescription": ""
+  },
+  "fr/home": {
+    "title": "Construire un monde digital plus connecté.",
+    "description": "Découvrez un écosystème de solutions logicielles pour le commerce digital, les opérations métier et les expériences connectées.",
+    "ctaLabel": "",
+    "ctaTarget": "solutions",
+    "seoTitle": "",
+    "seoDescription": ""
+  },
+  "fr/solutions": {
+    "title": "Découvrez nos solutions.",
+    "description": "Découvrez nos projets logiciels.",
+    "ctaLabel": "",
+    "ctaTarget": "solutions",
+    "seoTitle": "",
+    "seoDescription": ""
+  },
+  "fr/technology": {
+    "title": "Une architecture qui connecte.",
+    "description": "Des interfaces claires, des services modulaires et des logiciels maintenables constituent notre approche technique.",
+    "ctaLabel": "",
+    "ctaTarget": "solutions",
+    "seoTitle": "",
+    "seoDescription": ""
+  },
+  "fr/about": {
+    "title": "La technologie au service des usages.",
+    "description": "Bro World est un écosystème indépendant de projets logiciels pour le commerce, les opérations métier et l’intégration.",
+    "ctaLabel": "",
+    "ctaTarget": "solutions",
+    "seoTitle": "",
+    "seoDescription": ""
+  },
+  "fr/resources": {
+    "title": "Ressources pour les développeurs",
+    "description": "Découvrez nos projets d’ingénierie publics sur GitHub.",
+    "ctaLabel": "",
+    "ctaTarget": "solutions",
+    "seoTitle": "",
+    "seoDescription": ""
+  }
+}

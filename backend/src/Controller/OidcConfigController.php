@@ -23,11 +23,12 @@ final readonly class OidcConfigController
    if(!is_string($d['code']??null)||strlen($d['code'])>4096||!is_string($d['verifier']??null)||!preg_match('/^[A-Za-z0-9_-]{43,128}$/D',$d['verifier']))return new JsonResponse(['error'=>'invalid_request'],400,$headers);
    $data=$this->http->request('POST',$config['issuer'].'/protocol/openid-connect/token',['auth_basic'=>[$config['clientId'],$this->secret],'body'=>['grant_type'=>'authorization_code','code'=>$d['code'],'code_verifier'=>$d['verifier'],'redirect_uri'=>'https://bro-world.de/admin/'],'timeout'=>5,'max_duration'=>8,'max_redirects'=>0])->toArray();
    $token=$data['access_token']??null;
-   if(!is_string($token)||!$this->oidc->authenticate($token))return new JsonResponse(['error'=>'forbidden'],403,$headers);
+   if(!is_string($token)||!($identity=$this->oidc->authenticate($token)))return new JsonResponse(['error'=>'forbidden'],403,$headers);
    $ttl=$data['expires_in']??null;
    if(!is_int($ttl)||$ttl<=0)return new JsonResponse(['error'=>'invalid_expiry'],401,$headers);
    $response=new JsonResponse(['connected'=>true],200,$headers);
-   $response->headers->setCookie($this->session->cookie($token,time()+min($ttl,3600)));
+   $this->session->revoke($r);
+   $response->headers->setCookie($this->session->cookie($token,time()+min($ttl,3600),$identity->username));
    return $response;
   }catch(\Throwable){return new JsonResponse(['error'=>'exchange_failed'],401,$headers);}
  }
@@ -40,6 +41,7 @@ final readonly class OidcConfigController
  public function logout(Request $r):JsonResponse{
   if($r->headers->get('Origin')!=='https://bro-world.de')return new JsonResponse(['error'=>'forbidden'],403,['Cache-Control'=>'no-store']);
   $response=new JsonResponse(['connected'=>false],200,['Cache-Control'=>'no-store']);
+  $this->session->revoke($r);
   $response->headers->setCookie($this->session->clear());return $response;
  }
 }

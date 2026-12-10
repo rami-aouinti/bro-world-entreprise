@@ -99,3 +99,6 @@ Production Smoke CI now includes fresh database seeding, the five actual CMS exp
 
 ## OIDC short-lived session candidate
 Encrypted HttpOnly cookie restores admin login after reload until access-token expiry (maximum one hour). No browser storage of access or refresh tokens. Explicit local logout clears the cookie. No refresh, server-side session revocation or global Keycloak logout yet. Real IdP and proxy testing required. Local emergency token remains supported.
+
+## Server-side OIDC sessions
+MySQL `cms_session` stores hashed opaque identifiers and encrypted access tokens. The browser receives a fixed-length Secure HttpOnly cookie; logout revokes its database record. Migration required, old cookie sessions must sign in again. `cms:sessions:purge` removes expired records; scheduling remains operator-managed. Automatic refresh and Keycloak global logout are separate future steps. CI exercises encryption, expiry, tamper rejection and revocation against the migrated database.

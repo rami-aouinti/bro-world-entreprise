@@ -21,3 +21,6 @@ Initial English homepage, product overview, technology section, navigation and p
 
 ## Corporate experience
 The shared navigation provides a solution mega menu and the catalog at `/solutions/`. Six statically generated detail pages use a single typed catalog. Status labels distinguish public projects from solution areas. TypeScript skips external declaration-file checking to avoid the Next.js URLPattern dependency declaration mismatch; application source remains strict.
+
+## Material UI corporate identity
+The React application now uses Material UI 7, Emotion SSR cache integration, shared light/dark theme tokens, Material icons and CTA buttons. The original Vuetify PRO reference is not included in production styles. Product marks are generic icon-based identities, not final logos. Technology and About are dedicated static pages; the architecture diagram describes a reference approach, not verified deployment topology.

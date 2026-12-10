@@ -1,0 +1,36 @@
+name: Compact Production CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      CMS_APP_SECRET: ci-only-secret
+      CMS_DATABASE_URL: mysql://enterprise:ci-pass@shared-mysql:3306/enterprise?serverVersion=8.0.33
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          docker network create bro-world-platform_default
+          docker run -d --name shared-mysql --network bro-world-platform_default -e MYSQL_ROOT_PASSWORD=ci-root -e MYSQL_DATABASE=enterprise -e MYSQL_USER=enterprise -e MYSQL_PASSWORD=ci-pass mysql:8.0.33
+          for i in $(seq 1 60); do
+            if docker exec shared-mysql mysql -uenterprise -pci-pass -Denterprise -e 'SELECT 1' >/dev/null 2>&1; then break; fi
+            sleep 2
+          done
+          docker exec shared-mysql mysql -uenterprise -pci-pass -Denterprise -e 'SELECT 1'
+          docker compose -f compose.compact.yaml up -d --build
+          docker compose -f compose.compact.yaml exec -T cms php bin/console doctrine:migrations:migrate --no-interaction
+          docker compose -f compose.compact.yaml exec -T cms php bin/console doctrine:schema:validate
+          docker compose -f compose.compact.yaml exec -T cms php bin/console cms:content:seed --publish --no-interaction
+          curl --retry 20 --retry-connrefused --retry-delay 2 -fsS http://127.0.0.1:8195/health/ready
+          curl -fsS http://127.0.0.1:8195/api/v1/en/solutions | python3 -c 'import json,sys; assert len(json.load(sys.stdin)["items"])==6'
+      - if: always()
+        run: |
+          docker compose -f compose.compact.yaml logs --tail=80 || true
+          docker compose -f compose.compact.yaml down -v || true
+          docker rm -f shared-mysql || true
+          docker network rm bro-world-platform_default || true

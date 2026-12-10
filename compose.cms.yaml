@@ -6,6 +6,8 @@ services:
       APP_DEBUG: "0"
       APP_SECRET: ${CMS_APP_SECRET:?Set CMS_APP_SECRET}
       DATABASE_URL: ${CMS_DATABASE_URL:?Set CMS_DATABASE_URL}
+    volumes:
+      - enterprise_cms_media:/app/var/media
     ports:
       - "127.0.0.1:8195:8080"
     depends_on:
@@ -27,3 +29,4 @@ services:
       retries: 20
 volumes:
   enterprise_cms_db:
+  enterprise_cms_media:

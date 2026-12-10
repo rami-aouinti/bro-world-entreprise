@@ -32,7 +32,7 @@ jobs:
       - uses: shivammathur/setup-php@v2
         with:
           php-version: '8.4'
-          extensions: pdo_mysql, mbstring
+          extensions: pdo_mysql, mbstring, gd, fileinfo
           tools: composer:v2
       - run: composer validate --no-check-lock --no-check-publish
       - run: composer install --no-interaction --prefer-dist
@@ -61,3 +61,10 @@ jobs:
           curl -fsS -H "Authorization: Bearer $CMS_ADMIN_TOKEN" http://127.0.0.1:8080/api/admin/solutions | python3 -c 'import json,sys; assert len(json.load(sys.stdin)["items"]) == 19'
           curl -fsS http://127.0.0.1:8080/api/docs/openapi.json | python3 -c 'import json,sys; assert json.load(sys.stdin)["openapi"] == "3.0.3"'
           php bin/console cms:content:export --no-ansi | python3 -c 'import json,sys; data=json.load(sys.stdin); assert data["schemaVersion"] == 1; assert len(data["items"]) == 1'
+          php -r '$i=imagecreatetruecolor(16,16);imagepng($i,"/tmp/cms-test.png");'
+          test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8080/api/admin/media)" = 401
+          test "$(curl -s -o /dev/null -w '%{http_code}' -H "Authorization: Bearer $VIEWER_TOKEN" -F file=@/tmp/cms-test.png http://127.0.0.1:8080/api/admin/media)" = 403
+          MEDIA_ID=$(curl -fsS -H "Authorization: Bearer $CMS_ADMIN_TOKEN" -F file=@/tmp/cms-test.png -F folder=brand/logos -F alt=Logo http://127.0.0.1:8080/api/admin/media | python3 -c 'import json,sys; print(json.load(sys.stdin)["id"])')
+          curl -fsS -H "Authorization: Bearer $VIEWER_TOKEN" http://127.0.0.1:8080/api/admin/media/$MEDIA_ID/preview -o /tmp/cms-preview.png
+          test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8080/api/admin/media/$MEDIA_ID/preview)" = 401
+          test "$(curl -s -o /dev/null -w '%{http_code}' -H "Authorization: Bearer $CMS_ADMIN_TOKEN" -F file=@/tmp/cms-test.png -F folder=../bad http://127.0.0.1:8080/api/admin/media)" = 422

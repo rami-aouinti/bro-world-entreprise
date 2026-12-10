@@ -17,7 +17,9 @@
     "doctrine/doctrine-bundle": "^2.18",
     "doctrine/doctrine-migrations-bundle": "^3.4",
     "symfony/var-exporter": "7.4.*",
-    "ext-mbstring": "*"
+    "ext-mbstring": "*",
+    "ext-gd": "*",
+    "ext-fileinfo": "*"
   },
   "autoload": {
     "psr-4": {

@@ -15,6 +15,7 @@ jobs:
           node-version: '22'
       - run: npm install
       - run: npm run test:publishing
+      - run: npm run test:appearance
       - run: npm run typecheck
       - run: npm run build
       - uses: actions/upload-artifact@v4

@@ -40,6 +40,7 @@ jobs:
       - run: composer install --no-interaction --prefer-dist
       - run: find src migrations config -name '*.php' -print0 | xargs -0 -n1 php -l
       - run: php bin/console lint:container
+      - run: php tests/oidc-claims.php
       - run: php bin/console doctrine:migrations:migrate --no-interaction
       - run: php bin/console doctrine:schema:validate
       - run: |
@@ -120,3 +121,4 @@ jobs:
           curl -fsS -H "Authorization: Bearer $CMS_ADMIN_TOKEN" -H 'Content-Type: application/json' -d '{"username":"ci-viewer"}' http://127.0.0.1:8080/api/admin/identity/revoke
           test "$(curl -s -o /dev/null -w '%{http_code}' -H "Authorization: Bearer $VIEWER_TOKEN" http://127.0.0.1:8080/api/admin/identity/me)" = 401
           curl -fsS -H "Authorization: Bearer $CMS_ADMIN_TOKEN" http://127.0.0.1:8080/api/admin/identity/audit | python3 -c 'import json,sys; assert any(x["action"]=="credential_revoke" for x in json.load(sys.stdin)["items"])'
+          curl -fsS http://127.0.0.1:8080/api/v1/oidc/config | python3 -c 'import json,sys; assert json.load(sys.stdin)["enabled"] is False'

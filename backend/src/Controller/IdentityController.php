@@ -15,7 +15,7 @@ final readonly class IdentityController
  public function me(Request $r):JsonResponse{
   $actor=$this->auth->authenticate($r);
   if(!$actor)return $this->json(['error'=>'unauthorized'],401);
-  return $this->json(['username'=>$actor->username,'role'=>$actor->role]);
+  return $this->json(['username'=>$actor->username,'role'=>$actor->role,'provider'=>str_starts_with($actor->username,'oidc:')?'oidc':'local']);
  }
  #[Route('/accounts',methods:['GET'])]
  public function accounts(Request $r):JsonResponse{

@@ -20,7 +20,8 @@
     "ext-mbstring": "*",
     "ext-gd": "*",
     "ext-fileinfo": "*",
-    "symfony/mailer": "7.4.*"
+    "symfony/mailer": "7.4.*",
+    "symfony/http-client": "7.4.*"
   },
   "autoload": {
     "psr-4": {

@@ -24,3 +24,6 @@ The shared navigation provides a solution mega menu and the catalog at `/solutio
 
 ## Material UI corporate identity
 The React application now uses Material UI 7, Emotion SSR cache integration, shared light/dark theme tokens, Material icons and CTA buttons. The original Vuetify PRO reference is not included in production styles. Product marks are generic icon-based identities, not final logos. Technology and About are dedicated static pages; the architecture diagram describes a reference approach, not verified deployment topology.
+
+## International platform
+English root routes and static German/French routes under `/de/` and `/fr/`. Localized overview and product copy, shared language navigation, canonical/hreflang on localized pages, multilingual sitemap and robots.txt. Localized technology/about/resources pages are intentionally shorter than English counterparts. HTML root language is updated client-side; localized content wrapper has server-rendered lang. Legal pages and full translation parity remain pending.

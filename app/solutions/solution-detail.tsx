@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import {ProductFeatures} from './product-features';
 import {ProductExperience,ProductSectionNav} from './product-experience';
 import {ProductDocumentation} from '../documentation/documentation-center';
 import ArrowOutwardRounded from '@mui/icons-material/ArrowOutwardRounded';
@@ -25,6 +26,7 @@ export function SolutionDetail({locale,index}:{locale:Locale;index:number}){
  <ProductSectionNav locale={locale} product={s.id}/>
  <ProductExperience locale={locale} solution={s}/>
  <CorporateSection id="solution-focus"><SectionHeading eyebrow={c.focus} title={c.scope}/><CorporateGrid>{focus.map((f,i)=><CorporateCard key={f}><span className="product-focus-number">{String(i+1).padStart(2,'0')}</span><h3>{f}</h3><p>{c.descriptions[index][i]}</p></CorporateCard>)}</CorporateGrid><p className="muted">{c.notice}</p></CorporateSection>
+ <ProductFeatures locale={locale} product={s.id}/>
  <IndustryCases locale={locale} product={s.id}/>
  <ProductShowcase locale={locale} product={s.id}/>
  <ProductDocumentation locale={locale} product={s.id}/>

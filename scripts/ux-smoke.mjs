@@ -45,6 +45,7 @@ try{
  await page.route('**/api/v1/oidc/config',r=>r.fulfill({json:{enabled:true,issuer:'https://example.invalid/realms/test',clientId:'test'}}));
  await page.route('**/api/v1/oidc/session',r=>r.fulfill({json:{connected:true}}));
  await page.route('**/api/admin/solutions',r=>r.fulfill({json:{items:[{id:1,slug:'commerce',locale:'en',title:'Commerce',description:'Example content',published:true,position:0}]}}));
+ await page.setViewportSize({width:390,height:844});
  await page.goto(origin+'/admin/');await page.locator('.admin-overview').waitFor();await fit('admin mobile overview');
  await page.getByRole('button',{name:'Open navigation'}).click();await page.locator('.admin-nav').getByRole('button',{name:'Solutions',exact:true}).click();await page.getByRole('button',{name:'New entry'}).waitFor();await fit('admin mobile solutions');
  await page.getByRole('button',{name:'New entry'}).click();await page.getByRole('dialog').waitFor();await page.getByRole('button',{name:'Cancel',exact:true}).click();

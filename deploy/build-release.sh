@@ -25,6 +25,7 @@ git archive "$sha" | tar -x -C "$stage/source"
  npm run cms:prepare -- "$stage/snapshots/content.json"
  for kind in appearance brand pages navigation; do npm run "cms:$kind" -- "$stage/snapshots/$kind.json"; done
  node scripts/prepare-blog.mjs "$stage/snapshots/blog.json"
+ npm run test:blog
  npm run test:publishing
  npm run test:appearance
  npm run test:brand

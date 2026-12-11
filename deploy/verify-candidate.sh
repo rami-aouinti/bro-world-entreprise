@@ -6,11 +6,11 @@ set -euo pipefail
 python3 - "$CANDIDATE_DIR/seo-report.json" "$CANDIDATE_DIR/quality-report.json" <<'PY'
 import json,sys
 report=json.load(open(sys.argv[1]))
-assert report['pages']==48 and report['errors']==[], 'SEO validation missing or failed'
+assert 48<=report['pages']<=129 and report['pages']%3==0 and report['errors']==[], 'SEO validation missing or failed'
 quality=json.load(open(sys.argv[2]))
-assert quality['errors']==[] and len(quality['pages'])==54, 'Frontend quality validation missing or failed'
+assert quality['errors']==[] and len(quality['pages'])==report['pages']+6, 'Frontend quality validation missing or failed'
 expected={row['path'] for row in report.get('checks',[])} | {prefix+'/'+kind+'/' for prefix in ('','/de','/fr') for kind in ('impressum','privacy')}
-assert len(expected)==54 and {row['path'] for row in quality['pages']}==expected, 'Quality coverage mismatch'
+assert len(expected)==report['pages']+6 and {row['path'] for row in quality['pages']}==expected, 'Quality coverage mismatch'
 PY
 if find "$CANDIDATE_DIR/site" ! -type d ! -type f -print -quit | grep -q .; then echo 'Unexpected filesystem object' >&2; exit 1; fi
 (cd "$CANDIDATE_DIR/site"; find . -type f -print0 | sort -z | xargs -0 sha256sum | cmp - "$CANDIDATE_DIR/FILES-SHA256SUMS")

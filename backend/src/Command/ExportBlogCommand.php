@@ -13,7 +13,9 @@ final class ExportBlogCommand extends Command
  public function __construct(private readonly Connection $db,private readonly BlogSettings $settings){parent::__construct();}
  protected function execute(InputInterface $input,OutputInterface $output):int{
   $items=[];
-  foreach($this->db->fetchAllAssociative('SELECT locale,slug,published FROM cms_blog WHERE published IS NOT NULL ORDER BY locale,slug') as $row){$key=$row['locale'].'/'.$row['slug'];if(!isset($this->settings->defaults()[$key]))throw new \RuntimeException('Unknown article');$items[]=['locale'=>$row['locale'],'slug'=>$row['slug'],'settings'=>$this->settings->validate(json_decode($row['published'],true,32,JSON_THROW_ON_ERROR))];}
+  foreach($this->db->fetchAllAssociative('SELECT locale,slug,published FROM cms_blog WHERE published IS NOT NULL ORDER BY locale,slug') as $row){$key=$row['locale'].'/'.$row['slug'];$items[]=['locale'=>$row['locale'],'slug'=>$row['slug'],'settings'=>$this->settings->validate(json_decode($row['published'],true,32,JSON_THROW_ON_ERROR))];}
+  $groups=[];foreach($items as $item){if(!isset($this->settings->defaults()[$item['locale'].'/'.$item['slug']]))$groups[$item['slug']][$item['locale']]=$item;}
+  $items=array_values(array_filter($items,fn($item)=>isset($this->settings->defaults()[$item['locale'].'/'.$item['slug']])||count($groups[$item['slug']]??[])===3));
   $output->writeln(json_encode(['schemaVersion'=>1,'items'=>$items],JSON_THROW_ON_ERROR|JSON_UNESCAPED_UNICODE),OutputInterface::OUTPUT_RAW);return Command::SUCCESS;
  }
 }

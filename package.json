@@ -20,7 +20,8 @@
     "seo:check": "node scripts/check-seo.mjs",
     "test:ux": "node scripts/ux-smoke.mjs",
     "test:showcase": "node scripts/check-showcase.mjs",
-    "test:quality": "node scripts/check-quality.mjs"
+    "test:quality": "node scripts/check-quality.mjs",
+    "test:blog": "node --test scripts/blog.test.mjs"
   },
   "dependencies": {
     "next": "^16.0.0",

@@ -10,7 +10,7 @@ let browser;
 try{
  browser=await chromium.launch({headless:true});
  const page=await browser.newPage();const errors=[];page.on('pageerror',e=>errors.push(e.message));
- async function fit(label){await page.evaluate(()=>document.fonts.ready);const size=await page.evaluate(()=>({width:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth}));assert.ok(size.scroll<=size.width+2,label+' horizontal overflow '+JSON.stringify(size))}
+ async function fit(label){await page.evaluate(()=>document.fonts.ready);const size=await page.evaluate(()=>({width:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth,offenders:[...document.querySelectorAll('body *')].filter(e=>e.getBoundingClientRect().right>document.documentElement.clientWidth+2&&e.getBoundingClientRect().width>0).slice(0,8).map(e=>e.tagName+'.'+String(e.className).slice(0,100))}));assert.ok(size.scroll<=size.width+2,label+' horizontal overflow '+JSON.stringify(size))}
  async function image(selector){const img=page.locator(selector).first();await img.scrollIntoViewIfNeeded();await img.evaluate(el=>el.decode());assert.ok(await img.evaluate(el=>el.naturalWidth>0),selector+' failed to load')}
  for(const width of [320,390,768,1280,1440]){
   await page.setViewportSize({width,height:900});
@@ -21,7 +21,8 @@ try{
   }
  }
  await page.goto(origin+'/');await page.evaluate(()=>localStorage.setItem('bw-theme','light'));await page.reload();await page.waitForFunction(()=>document.documentElement.dataset.theme==='light');await page.getByRole('button',{name:'Use dark theme'}).click();await page.waitForFunction(()=>document.documentElement.dataset.theme==='dark');await page.reload();await page.waitForFunction(()=>document.documentElement.dataset.theme==='dark');await fit('dark desktop');assert.ok(await page.evaluate(()=>getComputedStyle(document.documentElement).getPropertyValue('--space-6').trim()==='24px'),'Corporate spacing tokens missing');
- await page.setViewportSize({width:390,height:844});await page.getByRole('button',{name:'Toggle navigation'}).click();assert.ok(await page.locator('#public-navigation').isVisible());await page.keyboard.press('Escape');assert.ok(!(await page.locator('#public-navigation').isVisible()));
+ const trigger=page.locator('.nav-disclosure button');await trigger.click();assert.ok(await page.locator('#solutions-menu').isVisible());assert.equal(await page.locator('#solutions-menu .mega-grid a').count(),6);await fit('desktop mega menu');await page.keyboard.press('Escape');assert.equal(await trigger.getAttribute('aria-expanded'),'false');assert.ok(await trigger.evaluate(e=>document.activeElement===e));
+ await page.setViewportSize({width:390,height:844});await page.getByRole('button',{name:'Toggle navigation'}).click();assert.ok(await page.locator('#public-navigation').isVisible());await trigger.click();await fit('mobile mega menu');assert.ok(await page.locator('#solutions-menu .mega-all').isVisible());await page.keyboard.press('Escape');assert.ok(!(await page.locator('#solutions-menu').isVisible()));await page.keyboard.press('Escape');assert.ok(!(await page.locator('#public-navigation').isVisible()));
  // Browser-only mocked CMS responses; no production credentials or network calls.
  await page.route('**/api/v1/oidc/config',r=>r.fulfill({json:{enabled:true,issuer:'https://example.invalid/realms/test',clientId:'test'}}));
  await page.route('**/api/v1/oidc/session',r=>r.fulfill({json:{connected:true}}));

@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import {ProductExperience,ProductSectionNav} from './product-experience';
 import {ProductDocumentation} from '../documentation/documentation-center';
 import ArrowOutwardRounded from '@mui/icons-material/ArrowOutwardRounded';
 import ArrowForwardRounded from '@mui/icons-material/ArrowForwardRounded';
@@ -21,6 +22,8 @@ export function SolutionDetail({locale,index}:{locale:Locale;index:number}){
  return <main id="main" className={'product-page product-page-'+s.id}>
  <div className="wrap product-intro"><nav className="breadcrumbs" aria-label="Breadcrumb"><Link href={href('/')}>{c.home}</Link><span aria-hidden="true"> / </span><Link href={href('/solutions/')}>{t.solutions}</Link><span aria-hidden="true"> / </span><span aria-current="page">{s.name}</span></nav>
  <div className="product-hero"><div className="product-hero-copy"><div className="product-identity"><ProductIcon id={s.id}/><div><p className="eyebrow">{category}</p><span className="status-label">{status}</span></div></div><h1>{content.title}</h1><p className="lead">{content.description}</p><div className="bw-actions">{s.href&&<a className="primary" href={s.href}>{c.visit}<ArrowOutwardRounded fontSize="small"/></a>}<CorporateAction href={href('/contact/')+'?product='+encodeURIComponent(s.id)} variant={s.href?'outlined':'contained'}>{c.contact}</CorporateAction><CorporateAction href={href('/contact/')+'?kind=demo&product='+encodeURIComponent(s.id)} variant="outlined">{locale==='de'?'Demo anfragen':locale==='fr'?'Demander une démo':'Request a demo'}</CorporateAction></div></div><aside className="product-workflow"><p className="eyebrow">{c.workflow}</p><div className="product-workflow-steps">{c.steps[index].map((step,i)=><div className="product-step" key={step}><span className="product-step-index">{String(i+1).padStart(2,'0')}</span><strong>{step}</strong>{i<2&&<ArrowForwardRounded className="product-step-arrow" fontSize="small"/>}</div>)}</div><p className="muted">{c.example}</p></aside></div></div>
+ <ProductSectionNav locale={locale} product={s.id}/>
+ <ProductExperience locale={locale} solution={s}/>
  <CorporateSection id="solution-focus"><SectionHeading eyebrow={c.focus} title={c.scope}/><CorporateGrid>{focus.map((f,i)=><CorporateCard key={f}><span className="product-focus-number">{String(i+1).padStart(2,'0')}</span><h3>{f}</h3><p>{c.descriptions[index][i]}</p></CorporateCard>)}</CorporateGrid><p className="muted">{c.notice}</p></CorporateSection>
  <IndustryCases locale={locale} product={s.id}/>
  <ProductShowcase locale={locale} product={s.id}/>

@@ -131,3 +131,6 @@ See deploy/ACCEPTANCE.md and deploy/accept-production.sh. Read-only public check
 
 ## Corporate experience V2
 Shared visual foundations, reusable public components and migration conventions: [Corporate Design System](docs/CORPORATE-DESIGN-SYSTEM.md).
+
+## Product Experience Studio V3
+See [Product Experience Studio](docs/PRODUCT-EXPERIENCE-STUDIO.md) for localized project journeys, source boundaries and screenshot publication requirements.

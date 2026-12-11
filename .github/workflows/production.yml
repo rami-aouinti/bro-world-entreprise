@@ -73,10 +73,14 @@ jobs:
           if-no-files-found: error
       - name: Validate nonempty CMS publication (synthetic only)
         run: bash scripts/ci-publication-fixtures.sh
+      - name: Install showcase browser dependencies
+        timeout-minutes: 5
+        run: npm install --no-audit --no-fund --fetch-retries=1 --fetch-timeout=60000
+      - name: Install showcase Chromium
+        timeout-minutes: 5
+        run: npx playwright install chromium
       - name: Browser check of synthetic showcase
-        run: |
-          npm install --no-audit --no-fund
-          npx playwright install chromium
-          node scripts/showcase-ux.mjs /tmp/bw-fixture-candidate/site
+        timeout-minutes: 4
+        run: timeout --kill-after=10s 180s node scripts/showcase-ux.mjs /tmp/bw-fixture-candidate/site
       - if: always()
         run: docker compose -f compose.production.yaml logs --tail=80 && docker compose -f compose.production.yaml down -v

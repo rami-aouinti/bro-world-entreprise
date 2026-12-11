@@ -11,21 +11,30 @@ let browser;
 try{
  browser=await chromium.launch();
  const page=await browser.newPage();
+ page.setDefaultTimeout(15000);
+ page.setDefaultNavigationTimeout(20000);
+ page.on('pageerror',e=>console.error('Browser error:',e.message));
  for(const width of [390,1440])for(const prefix of ['', '/de','/fr']){
+ console.log('Showcase:',prefix||'/','width',width);
  await page.setViewportSize({width,height:900});
- await page.goto('http://127.0.0.1:'+server.address().port+prefix+'/solutions/commerce/');
+ await page.goto('http://127.0.0.1:'+server.address().port+prefix+'/solutions/commerce/',{waitUntil:'domcontentloaded'});
  const preview=page.locator('.showcase-featured .showcase-preview');
  await preview.waitFor();
  assert.equal(await preview.count(),1);
- await preview.locator('img').evaluate(img=>img.decode());
+ await preview.scrollIntoViewIfNeeded();
+ await preview.locator('img').evaluate(img=>{img.loading='eager'});
+ await page.waitForFunction(()=>{const img=document.querySelector('.showcase-featured .showcase-preview img');return img?.complete&&img.naturalWidth>0},{},{timeout:15000});
+ console.log('Image loaded');
  assert.ok(await preview.locator('img').evaluate(img=>img.naturalWidth>0));
  await preview.click();
  const dialog=page.getByRole('dialog');
  await dialog.waitFor();
+ console.log('Dialog opened');
  assert.equal(await dialog.locator('img.showcase-full').count(),1);
  await page.keyboard.press('Escape');
  await dialog.waitFor({state:'hidden'});
+ console.log('Dialog closed');
  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+2));
  }
  console.log('Showcase lightbox and responsive fixture checks passed');
-}finally{await browser?.close();await new Promise(r=>server.close(r))}
+}finally{try{await browser?.close()}finally{server.closeAllConnections();await new Promise((resolve,reject)=>server.close(err=>err?reject(err):resolve()))}}

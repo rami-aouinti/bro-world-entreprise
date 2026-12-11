@@ -5,7 +5,7 @@ import ImageOutlined from '@mui/icons-material/ImageOutlined';
 import {brandAssets} from '../design/brand';
 type Media={id:string;name:string;folder:string};
 const labels:Record<string,string>={brand:'Corporate logo',favicon:'Browser favicon',hero:'Homepage hero',commerce:'Commerce',shopware:'Shopware',crm:'CRM',workspace:'Workspace',helpdesk:'HelpDesk',connect:'Connect'};
-function AssetPreview({id,token,fallback}:{id?:string;token:string;fallback?:string}){
+export function AssetPreview({id,token,fallback}:{id?:string;token:string;fallback?:string}){
  const [url,setUrl]=useState(''),[failed,setFailed]=useState(false);
  useEffect(()=>{setUrl('');setFailed(false);if(!id)return;const c=new AbortController();let objectUrl='';fetch('/api/admin/media/'+id+'/preview',{headers:{Authorization:'Bearer '+token},cache:'no-store',signal:c.signal}).then(r=>{if(!r.ok)throw Error('preview');return r.blob()}).then(b=>{if(!c.signal.aborted){objectUrl=URL.createObjectURL(b);setUrl(objectUrl)}}).catch(()=>{if(!c.signal.aborted)setFailed(true)});return()=>{c.abort();if(objectUrl)URL.revokeObjectURL(objectUrl)}},[id,token]);
  return <div className="brand-asset-preview">{id?(url?<img src={url} alt="Assigned asset"/>:failed?<Typography variant="caption">Preview unavailable</Typography>:<Skeleton variant="rounded" width="100%" height="100%"/>):fallback?<img src={fallback} alt="Build asset"/>:<ImageOutlined/>}</div>

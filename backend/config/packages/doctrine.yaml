@@ -2,7 +2,7 @@ doctrine:
   dbal:
     url: '%env(resolve:DATABASE_URL)%'
     server_version: '%env(CMS_DB_SERVER_VERSION)%'
-    schema_filter: '~^(?!cms_admin$|cms_audit$|cms_media$|cms_appearance$|cms_brand$|cms_page$|cms_blog$|cms_documentation$|cms_navigation$|cms_lead$|cms_contact_limit$|cms_notification$|cms_operation$|cms_session$|cms_publication$|cms_publication_lock$)~'
+    schema_filter: '~^(?!cms_admin$|cms_audit$|cms_media$|cms_appearance$|cms_brand$|cms_page$|cms_blog$|cms_documentation$|cms_showcase$|cms_navigation$|cms_lead$|cms_contact_limit$|cms_notification$|cms_operation$|cms_session$|cms_publication$|cms_publication_lock$)~'
   orm:
     mappings:
       App:

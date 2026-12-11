@@ -12,12 +12,12 @@ root="$(dirname "$CANDIDATE_DIR")"
 stage="$(mktemp -d "$root/.candidate.XXXXXX")"
 trap 'rm -rf -- "$stage"' EXIT
 mkdir "$stage/source" "$stage/snapshots"
-for kind in content appearance brand pages navigation blog documentation; do
+for kind in content appearance brand pages navigation blog documentation showcase; do
  cp "$SNAPSHOT_DIR/$kind.json" "$stage/snapshots/$kind.json"
 done
 cp "$SNAPSHOT_DIR/SHA256SUMS" "$stage/snapshots/SHA256SUMS"
 # Verify fixed names only; do not allow arbitrary paths in checksum manifests.
-(cd "$stage/snapshots"; sha256sum content.json appearance.json brand.json pages.json navigation.json blog.json documentation.json > actual; cmp actual SHA256SUMS; rm actual)
+(cd "$stage/snapshots"; sha256sum content.json appearance.json brand.json pages.json navigation.json blog.json documentation.json showcase.json > actual; cmp actual SHA256SUMS; rm actual)
 git archive "$sha" | tar -x -C "$stage/source"
 (
  cd "$stage/source"
@@ -33,6 +33,7 @@ git archive "$sha" | tar -x -C "$stage/source"
  npm run test:brand
  npm run test:pages
  npm run test:navigation
+ node scripts/prepare-showcase.mjs "$stage/snapshots/showcase.json"
  npm run test:showcase
  npm run typecheck
  npm run build

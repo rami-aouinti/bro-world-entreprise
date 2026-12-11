@@ -9,6 +9,7 @@ import {EngineeringPrinciples} from '../design/engineering-principles';
 import {BrandVisual} from '../design/brand-visual';
 import {ProductIcon} from '../design/product-icon';
 import {pageOverride,pageTarget} from '../design/pages';
+import {ProductShowcase} from '../solutions/product-showcase';
 import {solutions} from '../solutions/catalog';
 import {publishedContent} from '../solutions/published';
 import {localizedPath,productCopy,type Locale} from '../i18n';
@@ -25,6 +26,7 @@ export function CorporateHome({locale}:{locale:Locale}){
  <CorporateSection id="use-cases"><SectionHeading eyebrow={c.use} title={c.useTitle}/><CorporateGrid>{c.needs.map(([title,description,...ids])=><CorporateCard key={title}><h3>{title}</h3><p>{description}</p><div className="home-related">{ids.map(id=>{const s=solutions.find(x=>x.id===id)!;return <Link key={id} href={href('/solutions/'+id+'/')}><ProductIcon id={id}/><span>{s.name}</span><span aria-hidden="true">↗</span></Link>})}</div></CorporateCard>)}</CorporateGrid></CorporateSection>
  <BrandVisual/>
  <section className="wrap section homepage-engineering" id="technology"><div className="tech"><SectionHeading eyebrow={c.engineering} title={c.tech} description={c.techText}/><EngineeringPrinciples locale={locale}/><div className="tags">{['Symfony','React','Next.js','Shopware','Docker','Microservices','CQRS'].map(t=><span key={t}>{t}</span>)}</div><div className="bw-actions home-tech-actions"><CorporateAction href={href('/technology/')} variant="outlined">{c.resources}</CorporateAction></div></div></section>
+ <ProductShowcase locale={locale}/>
  <CorporateSection id="about"><div className="home-about"><SectionHeading eyebrow="BRO WORLD" title={c.about} description={c.aboutText}/><div className="bw-actions"><CorporateAction href={href('/about/')} variant="outlined">{c.aboutAction}</CorporateAction><Link className="bw-text-link" href={href('/resources/')}>{c.resourcesAction} ↗</Link></div></div></CorporateSection>
  <section className="wrap home-contact-section" id="contact"><div className="home-contact"><div><h2>{c.contact}</h2><p>{c.contactText}</p></div><CorporateAction href={href('/contact/')}>{c.contactAction}</CorporateAction></div></section>
  </main>

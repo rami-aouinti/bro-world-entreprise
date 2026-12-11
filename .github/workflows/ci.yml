@@ -19,6 +19,7 @@ jobs:
       - run: npm run test:brand
       - run: npm run test:pages
       - run: npm run test:navigation
+      - run: npm run test:showcase
       - run: npm run typecheck
       - run: npm run build
       - run: npm run seo:check > seo-report.json

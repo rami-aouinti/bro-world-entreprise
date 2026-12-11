@@ -18,7 +18,8 @@
     "cms:navigation": "node scripts/prepare-navigation.mjs",
     "test:navigation": "node --test scripts/navigation.test.mjs",
     "seo:check": "node scripts/check-seo.mjs",
-    "test:ux": "node scripts/ux-smoke.mjs"
+    "test:ux": "node scripts/ux-smoke.mjs",
+    "test:showcase": "node scripts/check-showcase.mjs"
   },
   "dependencies": {
     "next": "^16.0.0",

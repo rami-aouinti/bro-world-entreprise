@@ -41,6 +41,18 @@ try{
   assert.equal(new URL(page.url()).hash,'#main');
   await page.emulateMedia({reducedMotion:'reduce'});assert.equal(await page.evaluate(()=>getComputedStyle(document.documentElement).scrollBehavior),'auto');await page.emulateMedia({reducedMotion:'no-preference'});
  }
+ // Cross-theme responsive regression matrix for public layouts.
+ for(const mode of ['light','dark']){
+  await page.evaluate(m=>localStorage.setItem('bw-theme',m),mode);
+  for(const width of [320,768,1440]){
+   await page.setViewportSize({width,height:900});
+   for(const prefix of ['/de','/fr'])for(const route of ['/solutions/commerce/','/technology/','/resources/','/documentation/']){
+    await page.goto(origin+prefix+route);await page.waitForFunction(m=>document.documentElement.dataset.theme===m,mode);
+    await fit(mode+' '+width+' '+prefix+route);
+    assert.ok(await page.evaluate(()=>{const root=document.documentElement;const css=getComputedStyle(root);const accent=css.getPropertyValue('--accent-text').trim();const bg=css.getPropertyValue('--bg').trim();const surface=css.getPropertyValue('--surface').trim();const lum=h=>{const rgb=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4);return .2126*rgb[0]+.7152*rgb[1]+.0722*rgb[2]};return [bg,surface].every(b=>(Math.max(lum(accent),lum(b))+.05)/(Math.min(lum(accent),lum(b))+.05)>=4.5)}),'Text accent contrast token');
+   }
+  }
+ }
  // Browser-only mocked CMS responses; no production credentials or network calls.
  await page.route('**/api/v1/oidc/config',r=>r.fulfill({json:{enabled:true,issuer:'https://example.invalid/realms/test',clientId:'test'}}));
  await page.route('**/api/v1/oidc/session',r=>r.fulfill({json:{connected:true}}));

@@ -126,3 +126,6 @@ See deploy/COMPACT-BACKUP.md and deploy/rehearse-restore.sh. Restore trusted bac
 
 ## Production acceptance
 See deploy/ACCEPTANCE.md and deploy/accept-production.sh. Read-only public checks, mock-provider refresh integration and explicit manual production acceptance gates. No automatic production sign-off.
+
+## Corporate experience V2
+Shared visual foundations, reusable public components and migration conventions: [Corporate Design System](docs/CORPORATE-DESIGN-SYSTEM.md).

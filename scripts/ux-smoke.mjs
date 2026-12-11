@@ -19,7 +19,7 @@ try{
    assert.ok(await page.locator('.homepage-brand-section + .homepage-engineering').count(), 'Brand image must precede Engineering');
   }
  }
- await page.goto(origin+'/');await page.evaluate(()=>localStorage.setItem('bw-theme','light'));await page.reload();await page.waitForFunction(()=>document.documentElement.dataset.theme==='light');await page.getByRole('button',{name:'Use dark theme'}).click();await page.waitForFunction(()=>document.documentElement.dataset.theme==='dark');await page.reload();await page.waitForFunction(()=>document.documentElement.dataset.theme==='dark');await fit('dark desktop');
+ await page.goto(origin+'/');await page.evaluate(()=>localStorage.setItem('bw-theme','light'));await page.reload();await page.waitForFunction(()=>document.documentElement.dataset.theme==='light');await page.getByRole('button',{name:'Use dark theme'}).click();await page.waitForFunction(()=>document.documentElement.dataset.theme==='dark');await page.reload();await page.waitForFunction(()=>document.documentElement.dataset.theme==='dark');await fit('dark desktop');assert.ok(await page.evaluate(()=>getComputedStyle(document.documentElement).getPropertyValue('--space-6').trim()==='24px'),'Corporate spacing tokens missing');
  await page.setViewportSize({width:390,height:844});await page.getByRole('button',{name:'Toggle navigation'}).click();assert.ok(await page.locator('#public-navigation').isVisible());await page.keyboard.press('Escape');assert.ok(!(await page.locator('#public-navigation').isVisible()));
  // Browser-only mocked CMS responses; no production credentials or network calls.
  await page.route('**/api/v1/oidc/config',r=>r.fulfill({json:{enabled:true,issuer:'https://example.invalid/realms/test',clientId:'test'}}));

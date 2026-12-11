@@ -1,0 +1,22 @@
+/* Corporate V2: shared public primitives. Keep legacy class aliases during migration. */
+:root{--space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-6:24px;--space-8:32px;--space-12:48px;--space-16:64px;--content-width:1200px;--section-space:clamp(40px,6vw,80px);--card-space:clamp(18px,2.4vw,28px);--radius-card:calc(var(--brand-radius,12px) + 8px);--motion-fast:180ms}
+.wrap{width:min(var(--content-width),calc(100% - 48px))}
+.section,.bw-section{padding-block:var(--section-space)}
+.bw-section-heading{max-width:760px;margin-bottom:var(--space-6)}
+.bw-section-heading h2{margin-bottom:var(--space-3);font-size:clamp(28px,4vw,46px);line-height:1.13}
+.bw-section-heading p:not(.eyebrow){color:var(--muted);margin:0;line-height:1.65}
+.bw-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-4)}
+.bw-card,.ecosystem-card{border:1px solid var(--line);border-radius:var(--radius-card);background:var(--surface);padding:var(--card-space);min-width:0}
+.bw-card h3{font-size:21px;line-height:1.25;margin:0 0 var(--space-3)}
+.bw-card p{color:var(--muted);overflow-wrap:anywhere}
+.bw-actions{display:flex;align-items:center;gap:var(--space-3);flex-wrap:wrap}
+.primary,.secondary,.bw-action{min-height:44px;line-height:1.4;padding:12px 20px;font-size:14px;font-weight:700;border-radius:var(--brand-radius,12px);transition:background var(--motion-fast),border-color var(--motion-fast),box-shadow var(--motion-fast)}
+.primary{background:var(--accent);color:var(--on-accent,#fff);border:1px solid transparent}
+.secondary{background:var(--surface);color:var(--ink);border:1px solid var(--line)}
+.primary:hover,.secondary:hover{transform:none;box-shadow:none}.primary:hover{background:color-mix(in srgb,var(--accent) 90%,var(--on-accent,#fff))}.secondary:hover{border-color:var(--accent)}
+.bw-text-link{color:var(--accent);font-weight:700;font-size:14px;text-decoration:underline;text-underline-offset:4px}
+.bw-eyebrow{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+.bw-section .lead{max-width:760px}
+@media(max-width:850px){.bw-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:540px){.wrap{width:calc(100% - 32px)}.bw-grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.bw-action,.bw-card{transition:none}}

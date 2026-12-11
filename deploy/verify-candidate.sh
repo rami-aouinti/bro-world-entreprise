@@ -6,7 +6,7 @@ set -euo pipefail
 python3 - "$CANDIDATE_DIR/seo-report.json" <<'PY'
 import json,sys
 report=json.load(open(sys.argv[1]))
-assert report['pages']==45 and report['errors']==[], 'SEO validation missing or failed'
+assert report['pages']==48 and report['errors']==[], 'SEO validation missing or failed'
 PY
 if find "$CANDIDATE_DIR/site" ! -type d ! -type f -print -quit | grep -q .; then echo 'Unexpected filesystem object' >&2; exit 1; fi
 (cd "$CANDIDATE_DIR/site"; find . -type f -print0 | sort -z | xargs -0 sha256sum | cmp - "$CANDIDATE_DIR/FILES-SHA256SUMS")

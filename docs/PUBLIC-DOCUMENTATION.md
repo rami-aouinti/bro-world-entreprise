@@ -1,0 +1,2 @@
+# Public documentation center
+The localized directory links to existing source files verified in the project repositories. It does not expose private CMS or production credentials, and does not claim that public API access or commercial service is available. Source guides are maintained in their original repositories and may be English only. The directory is versioned in Git and not managed by the CMS. The three new routes are included in sitemap, SEO and candidate validation.

@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import {ChangelogCenter} from '../resources/changelog-center';
 import {IntegrationMarketplace} from '../integrations/marketplace';
 import {ProductFeatures} from './product-features';
 import {ProductExperience,ProductSectionNav} from './product-experience';
@@ -32,6 +33,7 @@ export function SolutionDetail({locale,index}:{locale:Locale;index:number}){
  <ProductShowcase locale={locale} product={s.id}/>
  <IntegrationMarketplace locale={locale} product={s.id}/>
  <ProductDocumentation locale={locale} product={s.id}/>
+ <ChangelogCenter locale={locale} product={s.id}/>
  <div className="product-related-band"><CorporateSection id="related-solutions"><SectionHeading title={c.related}/><div className="product-related-grid">{relatedIds[index].map(id=>{const r=solutions.find(x=>x.id===id)!;const i=solutions.indexOf(r);const p=locale==='en'?r.category:productCopy[locale][i][0];return <Link className="bw-card product-related-card" href={href('/solutions/'+id+'/')} key={id}><ProductIcon id={id}/><div><h3>Bro World {r.name}</h3><p>{p}</p></div><ArrowOutwardRounded fontSize="small"/></Link>})}</div></CorporateSection></div>
  <section className="wrap product-contact-section"><div className="home-contact"><div><h2>{c.contact}</h2><p>{c.contactText}</p></div><CorporateAction href={href('/contact/')+'?product='+encodeURIComponent(s.id)}>{c.contact}</CorporateAction></div><Link className="bw-text-link product-back" href={href('/solutions/')}>← {c.all}</Link></section>
  </main>

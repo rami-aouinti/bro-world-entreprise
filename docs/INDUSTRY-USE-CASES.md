@@ -1,0 +1,2 @@
+# Industries & use cases
+Three illustrative business scenarios are defined in app/industries/cases.ts, translated in EN/DE/FR, and rendered on the existing home and product detail routes. The intended outcomes are goals, not verified customer results or guaranteed features. Existing routes, CMS overrides and SEO page count remain unchanged. Review the content against actual product availability before making commercial claims.

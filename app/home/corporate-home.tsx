@@ -9,6 +9,7 @@ import {EngineeringPrinciples} from '../design/engineering-principles';
 import {BrandVisual} from '../design/brand-visual';
 import {ProductIcon} from '../design/product-icon';
 import {pageOverride,pageTarget} from '../design/pages';
+import {IndustryCases} from '../industries/industry-cases';
 import {ProductShowcase} from '../solutions/product-showcase';
 import {solutions} from '../solutions/catalog';
 import {publishedContent} from '../solutions/published';
@@ -23,7 +24,7 @@ export function CorporateHome({locale}:{locale:Locale}){
  <div className="strip home-principles"><div className="wrap">{c.principles.map((p,i)=>{const Icon=icons[i];return <span key={p}><Icon fontSize="small"/>{p}</span>})}</div></div>
  <CorporateSection id="solutions"><SectionHeading eyebrow={c.ecosystem} title={c.catalog} description={c.catalogText}/><CorporateGrid>{solutions.map((s,i)=>{const category=locale==='en'?s.category:productCopy[locale][i][0];const content=publishedContent(locale,s.id,'Bro World '+s.name,locale==='en'?s.description:productCopy[locale][i][1]);return <article className="solution ecosystem-card home-solution" key={s.id}><ProductIcon id={s.id}/><p className="eyebrow">{category}</p><h3>{content.title}</h3><p>{content.description}</p><Link href={href('/solutions/'+s.id+'/')}>{c.detail} ↗</Link></article>})}</CorporateGrid><p className="muted home-availability">{c.status}</p></CorporateSection>
  <div className="home-value-band"><CorporateSection id="why-bro-world"><SectionHeading eyebrow={c.why} title={c.whyTitle} description={c.whyText}/><CorporateGrid>{c.benefits.map(([title,description],i)=>{const Icon=icons[i];return <CorporateCard key={title}><span className="engineering-icon"><Icon/></span><h3>{title}</h3><p>{description}</p></CorporateCard>})}</CorporateGrid></CorporateSection></div>
- <CorporateSection id="use-cases"><SectionHeading eyebrow={c.use} title={c.useTitle}/><CorporateGrid>{c.needs.map(([title,description,...ids])=><CorporateCard key={title}><h3>{title}</h3><p>{description}</p><div className="home-related">{ids.map(id=>{const s=solutions.find(x=>x.id===id)!;return <Link key={id} href={href('/solutions/'+id+'/')}><ProductIcon id={id}/><span>{s.name}</span><span aria-hidden="true">↗</span></Link>})}</div></CorporateCard>)}</CorporateGrid></CorporateSection>
+ <IndustryCases locale={locale}/>
  <BrandVisual/>
  <section className="wrap section homepage-engineering" id="technology"><div className="tech"><SectionHeading eyebrow={c.engineering} title={c.tech} description={c.techText}/><EngineeringPrinciples locale={locale}/><div className="tags">{['Symfony','React','Next.js','Shopware','Docker','Microservices','CQRS'].map(t=><span key={t}>{t}</span>)}</div><div className="bw-actions home-tech-actions"><CorporateAction href={href('/technology/')} variant="outlined">{c.resources}</CorporateAction></div></div></section>
  <ProductShowcase locale={locale}/>

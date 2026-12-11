@@ -1,0 +1,33 @@
+import {chromium} from 'playwright';
+import {createServer} from 'node:http';
+import {readFile,stat} from 'node:fs/promises';
+import {resolve,extname,sep} from 'node:path';
+import assert from 'node:assert/strict';
+const root=resolve('out'),types={'.html':'text/html; charset=utf-8','.js':'text/javascript','.css':'text/css','.json':'application/json','.png':'image/png','.jpg':'image/jpeg','.svg':'image/svg+xml','.woff2':'font/woff2'};
+const server=createServer(async(req,res)=>{try{const path=decodeURIComponent(new URL(req.url,'http://localhost').pathname);let file=resolve(root,'.'+path);if(file!==root&&!file.startsWith(root+sep))throw Error('invalid path');if((await stat(file)).isDirectory())file=resolve(file,'index.html');const data=await readFile(file);res.writeHead(200,{'Content-Type':types[extname(file)]||'application/octet-stream'});res.end(data)}catch{res.writeHead(404);res.end('Not found')}});
+await new Promise(r=>server.listen(0,'127.0.0.1',r));const origin='http://127.0.0.1:'+server.address().port;
+let browser;
+try{
+ browser=await chromium.launch({headless:true});
+ const page=await browser.newPage();const errors=[];page.on('pageerror',e=>errors.push(e.message));
+ async function fit(label){await page.evaluate(()=>document.fonts.ready);const size=await page.evaluate(()=>({width:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth}));assert.ok(size.scroll<=size.width+2,label+' horizontal overflow '+JSON.stringify(size))}
+ async function image(selector){const img=page.locator(selector).first();await img.scrollIntoViewIfNeeded();await img.evaluate(el=>el.decode());assert.ok(await img.evaluate(el=>el.naturalWidth>0),selector+' failed to load')}
+ for(const width of [320,390,768,1280,1440]){
+  await page.setViewportSize({width,height:900});
+  for(const path of ['/','/de/','/fr/']){
+   await page.goto(origin+path);await page.locator('h1').waitFor();await fit(path+' '+width);await image('.header .logo img');await image('.homepage-brand-visual img');
+   assert.ok(await page.locator('.homepage-brand-section + .homepage-engineering').count(), 'Brand image must precede Engineering');
+  }
+ }
+ await page.goto(origin+'/');await page.evaluate(()=>localStorage.setItem('bw-theme','light'));await page.reload();await page.waitForFunction(()=>document.documentElement.dataset.theme==='light');await page.getByRole('button',{name:'Use dark theme'}).click();await page.waitForFunction(()=>document.documentElement.dataset.theme==='dark');await page.reload();await page.waitForFunction(()=>document.documentElement.dataset.theme==='dark');await fit('dark desktop');
+ await page.setViewportSize({width:390,height:844});await page.getByRole('button',{name:'Toggle navigation'}).click();assert.ok(await page.locator('#public-navigation').isVisible());await page.keyboard.press('Escape');assert.ok(!(await page.locator('#public-navigation').isVisible()));
+ // Browser-only mocked CMS responses; no production credentials or network calls.
+ await page.route('**/api/v1/oidc/config',r=>r.fulfill({json:{enabled:true,issuer:'https://example.invalid/realms/test',clientId:'test'}}));
+ await page.route('**/api/v1/oidc/session',r=>r.fulfill({json:{connected:true}}));
+ await page.route('**/api/admin/solutions',r=>r.fulfill({json:{items:[{id:1,slug:'commerce',locale:'en',title:'Commerce',description:'Example content',published:true,position:0}]}}));
+ await page.goto(origin+'/admin/');await page.locator('.admin-overview').waitFor();await fit('admin mobile overview');
+ await page.getByRole('button',{name:'Open navigation'}).click();await page.locator('.admin-nav').getByRole('button',{name:'Solutions',exact:true}).click();await page.getByRole('button',{name:'New entry'}).waitFor();await fit('admin mobile solutions');
+ await page.getByRole('button',{name:'New entry'}).click();await page.getByRole('dialog').waitFor();await page.getByRole('button',{name:'Cancel',exact:true}).click();
+ await page.setViewportSize({width:1440,height:900});await page.locator('.admin-nav').getByRole('button',{name:'Overview',exact:true}).click();await page.locator('.admin-overview').waitFor();await fit('admin desktop');
+ assert.deepEqual(errors,[],'Uncaught browser errors');console.log('Responsive, brand image, theme persistence and mocked admin navigation checks passed.');
+}finally{await browser?.close();await new Promise(r=>server.close(r))}

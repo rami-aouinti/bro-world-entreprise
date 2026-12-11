@@ -17,7 +17,8 @@
     "test:pages": "node --test scripts/pages.test.mjs",
     "cms:navigation": "node scripts/prepare-navigation.mjs",
     "test:navigation": "node --test scripts/navigation.test.mjs",
-    "seo:check": "node scripts/check-seo.mjs"
+    "seo:check": "node scripts/check-seo.mjs",
+    "test:ux": "node scripts/ux-smoke.mjs"
   },
   "dependencies": {
     "next": "^16.0.0",
@@ -35,6 +36,7 @@
     "typescript": "^5.9.0",
     "@types/node": "^22.0.0",
     "@types/react": "^19.0.0",
-    "@types/react-dom": "^19.0.0"
+    "@types/react-dom": "^19.0.0",
+    "playwright": "^1.58.0"
   }
 }

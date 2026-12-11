@@ -1,7 +1,9 @@
 'use client';
 import {useEffect,useRef,useState,type FormEvent} from 'react';
 import {Alert,Button,Card,CardContent,Checkbox,FormControlLabel,MenuItem,Stack,TextField} from '@mui/material';
-import type {Locale} from '../i18n';
+import {localizedPath,type Locale} from '../i18n';
+import Link from 'next/link';
+import {legalCopy} from '../legal/copy';
 import {solutions} from '../solutions/catalog';
 import {contactCopy} from './copy';
 import {contactExperience} from './experience-copy';
@@ -19,5 +21,5 @@ export function ContactForm({locale}:{locale:Locale}){
  <TextField name="product" select label={c.product} value={product} onChange={e=>setProduct(e.target.value)} disabled={busy}><MenuItem value="">{c.none}</MenuItem>{solutions.map(s=><MenuItem key={s.id} value={s.id}>Bro World {s.name}</MenuItem>)}</TextField>
  <TextField name="name" label={t.name} required autoComplete="name" disabled={busy} slotProps={{htmlInput:{maxLength:120}}}/><TextField name="email" label={t.email} type="email" required autoComplete="email" disabled={busy} slotProps={{htmlInput:{maxLength:254}}}/>
  <TextField name="message" label={t.message} required multiline minRows={5} value={message} onChange={e=>setMessage(e.target.value)} disabled={busy} error={message.length>limit} helperText={c.hint+' · '+message.length+'/'+limit} slotProps={{htmlInput:{maxLength:limit}}}/>
- <div aria-hidden="true" style={{position:'absolute',left:-10000}}><input name="website" tabIndex={-1} autoComplete="off"/></div><FormControlLabel label={t.privacy} control={<Checkbox name="privacy" required disabled={busy}/>}/><Button type="submit" variant="contained" size="large" disabled={busy||message.length>limit}>{busy?c.sending:t.send}</Button></Stack></CardContent></Card>
+ <div aria-hidden="true" style={{position:'absolute',left:-10000}}><input name="website" tabIndex={-1} autoComplete="off"/></div><FormControlLabel label={t.privacy} control={<Checkbox name="privacy" required disabled={busy}/>}/><Link className="bw-text-link" href={localizedPath(locale,"/privacy/")}>{legalCopy[locale].privacy}</Link><Button type="submit" variant="contained" size="large" disabled={busy||message.length>limit}>{busy?c.sending:t.send}</Button></Stack></CardContent></Card>
 }

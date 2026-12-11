@@ -18,5 +18,6 @@ for(const route of routes)for(const locale of locales){
 const sitemap=await readFile('out/sitemap.xml','utf8');
 for(const route of routes)for(const locale of locales)if(!sitemap.includes('<loc>'+url(locale,route)+'</loc>'))errors.push('Missing sitemap URL '+url(locale,route));
 if(sitemap.includes('<loc>'+origin+'/admin/'))errors.push('Admin in sitemap');
+for(const route of ['/impressum/','/privacy/'])for(const locale of locales){const path=(locale==='en'?'':'/'+locale)+route;const html=await readFile('out'+path+'index.html','utf8');if(!/name="robots"[^>]*content="[^"]*noindex/.test(html))errors.push(path+' legal draft noindex missing');if(sitemap.includes('<loc>'+url(locale,route)+'</loc>'))errors.push(path+' legal draft in sitemap')}
 const admin=await readFile('out/admin/index.html','utf8');if(!/name="robots"[^>]*content="[^"]*noindex/.test(admin))errors.push('Admin noindex missing');
 console.log(JSON.stringify({pages:checks.length,checks,errors},null,2));if(errors.length)process.exitCode=1;

@@ -1,0 +1,2 @@
+# Company and engineering pages
+Shared localized AboutCompany and EngineeringPage components preserve CMS title, description and CTA overrides. Vision and mission are editorial statements, not claims of a registered company, clients, certifications or guaranteed availability. The five-layer architecture is conceptual, not a live infrastructure topology. Existing routes and SEO page count are unchanged. Browser tests cover all six localized pages.

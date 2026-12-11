@@ -1,6 +1,5 @@
-import {pageText,pageSeo,pageTarget} from '../design/pages';
-import type {Metadata} from 'next';
-import Link from 'next/link';
-const page=pageText('en','about',"Technology with purpose.","Bro World is an independent software project ecosystem exploring practical digital solutions across commerce, business operations and integration.");
-export const metadata:Metadata=pageSeo('en','about',page.title,page.description);
-export default function About(){return <main id="main" className="wrap section"><p className="eyebrow">ABOUT BRO WORLD</p><h1 className="inner-title">{page.title}</h1><p className="lead">{page.description}</p><div className="grid">{[{title:'Connected by design',text:'Clear interfaces and interoperability.'},{title:'Built to evolve',text:'Modular software with maintainable boundaries.'},{title:'Focused on experience',text:'Accessible, coherent interfaces for everyday workflows.'}].map(x=><article className="solution" key={x.title}><h3>{x.title}</h3><p>{x.text}</p></article>)}</div><div className="actions"><Link className="primary" href="/solutions/">Explore solutions ↗</Link><a className="secondary" href="https://github.com/rami-aouinti">Engineering projects ↗</a></div>{page.ctaLabel&&<a className="primary" href={pageTarget(page.ctaTarget)}>{page.ctaLabel} ↗</a>}</main>}
+import {pageSeo} from '../design/pages';
+import {companyCopy} from '../company/copy';
+import {AboutCompany} from '../company/company-pages';
+export const metadata=pageSeo('en','about',companyCopy.en.about,companyCopy.en.aboutText);
+export default function Page(){return <AboutCompany locale="en"/>}

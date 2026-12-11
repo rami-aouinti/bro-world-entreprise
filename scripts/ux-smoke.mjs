@@ -26,6 +26,7 @@ try{
  for(const prefix of ['', '/de','/fr'])for(const slug of ['commerce','shopware','crm','workspace','helpdesk','connect']){
   await page.goto(origin+prefix+'/solutions/'+slug+'/');assert.equal(await page.locator('main h1').count(),1);assert.equal(await page.locator('.product-step').count(),3);assert.equal(await page.locator('#solution-focus article').count(),3);assert.equal(await page.locator('#related-solutions a').count(),2);assert.equal(await page.locator('#use-cases .industry-card').count(),1);await fit(prefix+'/'+slug+' mobile');
  }
+ for(const prefix of ['', '/de','/fr'])for(const kind of ['about','technology']){await page.goto(origin+prefix+'/'+kind+'/');assert.equal(await page.locator('main h1').count(),1);assert.equal(await page.locator(kind==='about'?'#vision-mission article':'#reference-architecture li').count(),kind==='about'?2:5);await fit(prefix+'/'+kind+' mobile')}
  // Browser-only mocked CMS responses; no production credentials or network calls.
  await page.route('**/api/v1/oidc/config',r=>r.fulfill({json:{enabled:true,issuer:'https://example.invalid/realms/test',clientId:'test'}}));
  await page.route('**/api/v1/oidc/session',r=>r.fulfill({json:{connected:true}}));

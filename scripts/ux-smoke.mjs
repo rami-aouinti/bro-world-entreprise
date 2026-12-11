@@ -17,6 +17,7 @@ try{
   for(const path of ['/','/de/','/fr/']){
    await page.goto(origin+path);await page.locator('h1').waitFor();await fit(path+' '+width);await image('.header .logo img');await image('.homepage-brand-visual img');
    assert.ok(await page.locator('.homepage-brand-section + .homepage-engineering').count(), 'Brand image must precede Engineering');
+   assert.equal(await page.locator('main h1').count(),1);assert.equal(await page.locator('#solutions .home-solution').count(),6);assert.equal(await page.locator('#use-cases .home-related a').count(),6);assert.equal(await page.locator('#contact a').getAttribute('href'),path==='/'?'/contact/':path+'contact/');
   }
  }
  await page.goto(origin+'/');await page.evaluate(()=>localStorage.setItem('bw-theme','light'));await page.reload();await page.waitForFunction(()=>document.documentElement.dataset.theme==='light');await page.getByRole('button',{name:'Use dark theme'}).click();await page.waitForFunction(()=>document.documentElement.dataset.theme==='dark');await page.reload();await page.waitForFunction(()=>document.documentElement.dataset.theme==='dark');await fit('dark desktop');assert.ok(await page.evaluate(()=>getComputedStyle(document.documentElement).getPropertyValue('--space-6').trim()==='24px'),'Corporate spacing tokens missing');

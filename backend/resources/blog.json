@@ -1,0 +1,164 @@
+{
+  "en/modular-commerce": {
+    "title": "Designing modular commerce",
+    "intro": "Why clear service boundaries matter in commerce software.",
+    "sections": [
+      [
+        "Start with business responsibilities",
+        "Catalog, orders and inventory represent different business responsibilities. Defining their boundaries helps clarify which component owns a decision or a piece of information."
+      ],
+      [
+        "Make integration explicit",
+        "Use documented contracts to connect components. Asynchronous events can help coordinate changes, but consumers need to handle retries and duplicate deliveries."
+      ],
+      [
+        "Keep the experience coherent",
+        "Modularity should not force users to understand the internal architecture. A storefront should present a consistent journey while services evolve behind it."
+      ]
+    ]
+  },
+  "de/modular-commerce": {
+    "title": "Modularen Handel gestalten",
+    "intro": "Warum klare Dienstgrenzen im digitalen Handel wichtig sind.",
+    "sections": [
+      [
+        "Mit fachlichen Verantwortlichkeiten beginnen",
+        "Katalog, Bestellungen und Bestand haben unterschiedliche fachliche Aufgaben. Klare Grenzen zeigen, welche Komponente eine Entscheidung oder Information verantwortet."
+      ],
+      [
+        "Integration explizit gestalten",
+        "Dokumentierte Verträge verbinden Komponenten. Asynchrone Ereignisse können Änderungen koordinieren, wobei Wiederholungen und doppelte Zustellungen berücksichtigt werden müssen."
+      ],
+      [
+        "Ein stimmiges Erlebnis erhalten",
+        "Anwender müssen die interne Architektur nicht kennen. Der Storefront sollte einen konsistenten Ablauf bieten, während Dienste sich weiterentwickeln."
+      ]
+    ]
+  },
+  "fr/modular-commerce": {
+    "title": "Concevoir un commerce modulaire",
+    "intro": "Pourquoi les frontières de services comptent dans le commerce digital.",
+    "sections": [
+      [
+        "Partir des responsabilités métier",
+        "Catalogue, commandes et stocks ont des responsabilités différentes. Des frontières explicites permettent de définir quel composant possède une information ou une décision."
+      ],
+      [
+        "Rendre l’intégration explicite",
+        "Des contrats documentés relient les composants. Les événements asynchrones peuvent coordonner les changements, mais les consommateurs doivent gérer les tentatives répétées et les doublons."
+      ],
+      [
+        "Préserver la cohérence de l’expérience",
+        "Les utilisateurs ne devraient pas avoir à comprendre l’architecture interne. Le storefront doit offrir un parcours cohérent pendant que les services évoluent."
+      ]
+    ]
+  },
+  "en/api-first-contracts": {
+    "title": "API-first: start with the contract",
+    "intro": "An engineering note on designing application interfaces.",
+    "sections": [
+      [
+        "Define the interface",
+        "Specify inputs, outputs, error responses and access requirements before coupling a consumer to implementation details."
+      ],
+      [
+        "Plan for change",
+        "Document compatibility expectations. An additive change may be easier to adopt than removing or renaming an existing field."
+      ],
+      [
+        "Validate the boundary",
+        "Contract tests and authorization checks complement implementation tests. Clear contracts help consumers integrate without relying on undocumented behavior."
+      ]
+    ]
+  },
+  "de/api-first-contracts": {
+    "title": "API-first: mit dem Vertrag beginnen",
+    "intro": "Ein technischer Beitrag zur Gestaltung von Anwendungsschnittstellen.",
+    "sections": [
+      [
+        "Schnittstelle definieren",
+        "Eingaben, Ausgaben, Fehlerantworten und Zugriffsanforderungen festlegen, bevor Konsumenten an Implementierungsdetails gekoppelt werden."
+      ],
+      [
+        "Änderungen einplanen",
+        "Kompatibilitätsanforderungen dokumentieren. Ergänzungen sind häufig leichter zu übernehmen als entfernte oder umbenannte Felder."
+      ],
+      [
+        "Grenzen prüfen",
+        "Vertrags- und Autorisierungstests ergänzen Implementierungstests. Klare Verträge vermeiden Abhängigkeiten von undokumentiertem Verhalten."
+      ]
+    ]
+  },
+  "fr/api-first-contracts": {
+    "title": "API-first : commencer par le contrat",
+    "intro": "Une note d’ingénierie sur la conception des interfaces applicatives.",
+    "sections": [
+      [
+        "Définir l’interface",
+        "Préciser les entrées, sorties, erreurs et exigences d’accès avant de coupler un consommateur aux détails d’implémentation."
+      ],
+      [
+        "Prévoir les changements",
+        "Documenter les attentes de compatibilité. Un ajout est souvent plus facile à adopter que la suppression ou le renommage d’un champ existant."
+      ],
+      [
+        "Valider les frontières",
+        "Les tests de contrat et d’autorisation complètent les tests d’implémentation. Des contrats clairs évitent de dépendre de comportements non documentés."
+      ]
+    ]
+  },
+  "en/static-cms-delivery": {
+    "title": "A static website with a managed CMS",
+    "intro": "How Bro World separates editorial content from public website delivery.",
+    "sections": [
+      [
+        "Separate publishing and delivery",
+        "The Enterprise project uses a Symfony CMS and a Next.js static export. Published content is exported before building the public site."
+      ],
+      [
+        "Validate the release",
+        "The release process checks snapshot checksums, runs application tests and validates SEO metadata before preparing the static candidate."
+      ],
+      [
+        "Preserve operational control",
+        "Production activation remains a separate operator action. Comparing production snapshots with the candidate helps prevent accidental replacement of editorial changes."
+      ]
+    ]
+  },
+  "de/static-cms-delivery": {
+    "title": "Statische Website mit verwaltetem CMS",
+    "intro": "Wie Bro World redaktionelle Inhalte von der öffentlichen Bereitstellung trennt.",
+    "sections": [
+      [
+        "Veröffentlichung und Auslieferung trennen",
+        "Das Enterprise-Projekt nutzt ein Symfony-CMS und einen statischen Next.js-Export. Veröffentlichte Inhalte werden vor dem Website-Build exportiert."
+      ],
+      [
+        "Release prüfen",
+        "Der Release-Prozess prüft Snapshot-Prüfsummen, führt Anwendungstests aus und validiert SEO-Metadaten vor der Erstellung des statischen Kandidaten."
+      ],
+      [
+        "Betriebliche Kontrolle erhalten",
+        "Die Produktionsaktivierung bleibt ein separater Bedienerschritt. Der Vergleich der Produktions-Snapshots mit dem Kandidaten hilft, redaktionelle Änderungen zu schützen."
+      ]
+    ]
+  },
+  "fr/static-cms-delivery": {
+    "title": "Un site statique avec un CMS administrable",
+    "intro": "Comment Bro World sépare le contenu éditorial de la livraison du site public.",
+    "sections": [
+      [
+        "Séparer publication et livraison",
+        "Le projet Enterprise utilise un CMS Symfony et un export statique Next.js. Les contenus publiés sont exportés avant la construction du site."
+      ],
+      [
+        "Valider la release",
+        "Le processus vérifie les empreintes des snapshots, exécute les tests applicatifs et valide les métadonnées SEO avant de préparer le candidat statique."
+      ],
+      [
+        "Conserver le contrôle opérationnel",
+        "L’activation en production reste une action distincte de l’opérateur. La comparaison des snapshots de production et du candidat aide à protéger les modifications éditoriales."
+      ]
+    ]
+  }
+}

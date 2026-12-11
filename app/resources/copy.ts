@@ -48,3 +48,36 @@ export const resourceCopy={
     "more": "Découvrir toutes les ressources"
   }
 };
+
+export const premiumResourceCopy={
+  "en": {
+    "featured": "Featured article",
+    "contents": "In this article",
+    "browse": "Explore resources",
+    "guideTitle": "Project documentation",
+    "guideText": "Explore technical guides and source references.",
+    "updates": "Project updates",
+    "integrations": "Integration catalog",
+    "related": "Continue reading"
+  },
+  "de": {
+    "featured": "Im Fokus",
+    "contents": "In diesem Beitrag",
+    "browse": "Ressourcen entdecken",
+    "guideTitle": "Projektdokumentation",
+    "guideText": "Technische Anleitungen und Quellreferenzen entdecken.",
+    "updates": "Projektänderungen",
+    "integrations": "Integrationskatalog",
+    "related": "Weiterlesen"
+  },
+  "fr": {
+    "featured": "À la une",
+    "contents": "Dans cet article",
+    "browse": "Explorer les ressources",
+    "guideTitle": "Documentation des projets",
+    "guideText": "Découvrez les guides techniques et leurs sources.",
+    "updates": "Évolutions des projets",
+    "integrations": "Catalogue des intégrations",
+    "related": "Poursuivre la lecture"
+  }
+};

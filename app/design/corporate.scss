@@ -240,3 +240,27 @@
 .showcase-dialog-title .MuiIconButton-root{flex-shrink:0}
 @media(max-width:850px){.showcase-featured .showcase-card{grid-template-columns:minmax(0,1fr);gap:16px}}
 @media(max-width:540px){.showcase-grid{gap:20px}.showcase-thumbnails{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Corporate Premium 43.6 — editorial resources and reading experience. */
+.premium-resource-intro{padding-bottom:24px}
+.premium-resource-intro h1{max-width:920px;font-size:clamp(34px,4.7vw,60px);text-wrap:balance;overflow-wrap:anywhere}
+.resource-section-nav{display:flex;flex-wrap:wrap;gap:4px 24px;border-block:1px solid var(--line);padding-block:8px}
+.resource-section-nav a{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:13px;font-weight:650;color:var(--muted);overflow-wrap:anywhere;max-width:100%}
+.resource-section-nav a:hover,.resource-section-nav a:focus-visible{color:var(--accent)}
+.resource-magazine{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px;align-items:start}
+.resource-magazine .resource-featured{grid-column:1/-1;background:color-mix(in srgb,var(--accent) 5%,var(--surface));border-top:2px solid var(--accent);padding:clamp(20px,4vw,36px);margin-bottom:20px;gap:12px}
+.resource-featured h3{font-size:clamp(24px,3vw,34px);max-width:760px;line-height:1.2}
+.resource-featured p:not(.editorial-kicker){max-width:720px}
+.resource-documentation-band{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;border-block:1px solid var(--line);padding-block:24px}
+.resource-documentation-band .bw-section-heading{margin:0;flex:1 1 420px;min-width:0}
+.resource-documentation-band .secondary{max-width:100%;overflow-wrap:anywhere;white-space:normal}
+.resource-repositories .editorial-item h3{font-size:18px}
+.article-contents{display:grid;gap:6px;border-left:3px solid var(--accent);padding:16px 20px;margin:0 0 32px;background:color-mix(in srgb,var(--accent) 4%,var(--surface))}
+.article-contents strong{font-size:14px}
+.article-contents a{font-size:14px;color:var(--muted);padding-block:6px;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+.article-contents a:hover{color:var(--accent)}
+.resource-article article section{scroll-margin-top:100px}
+.article-source,.article-related{border-top:1px solid var(--line);padding:24px 0;display:grid;gap:10px}
+.article-source h2,.article-related h2{font-size:20px;margin:0 0 8px}
+.article-related a{display:flex;align-items:center;min-height:44px}
+@media(max-width:540px){.resource-magazine{grid-template-columns:minmax(0,1fr);gap:0}.resource-section-nav{gap:0 16px}.resource-magazine .resource-featured{padding:18px;margin-bottom:12px}.article-contents{padding:12px 16px}}

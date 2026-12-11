@@ -12,11 +12,11 @@ trap 'rm -rf -- "$stage"' EXIT
 compose="${CMS_COMPOSE_FILE:-compose.production.yaml}"
 case "$compose" in compose.production.yaml|compose.compact.yaml) ;; *) exit 2 ;; esac
 dc=(docker compose --env-file "$CMS_ENV_FILE" -f "$compose")
-# Freeze CMS publication while exporting all six components; separate CLI invocations do not share a transaction.
-for kind in content appearance brand pages navigation blog; do
+# Freeze CMS publication while exporting all seven components; separate CLI invocations do not share a transaction.
+for kind in content appearance brand pages navigation blog documentation; do
   "${dc[@]}" exec -T cms php bin/console "cms:$kind:export" --no-ansi > "$stage/$kind.json"
 done
-(cd "$stage"; sha256sum content.json appearance.json brand.json pages.json navigation.json blog.json > SHA256SUMS)
+(cd "$stage"; sha256sum content.json appearance.json brand.json pages.json navigation.json blog.json documentation.json > SHA256SUMS)
 mv -T "$stage" "$SNAPSHOT_DIR"
 trap - EXIT
 echo "Published snapshots exported to $SNAPSHOT_DIR"

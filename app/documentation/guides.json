@@ -7,6 +7,11 @@
       "en": "Commerce platform",
       "de": "Commerce-Plattform",
       "fr": "Plateforme Commerce"
+    },
+    "description": {
+      "en": "",
+      "de": "",
+      "fr": ""
     }
   },
   {
@@ -17,6 +22,11 @@
       "en": "Connect foundation",
       "de": "Connect-Grundlagen",
       "fr": "Fondations de Connect"
+    },
+    "description": {
+      "en": "",
+      "de": "",
+      "fr": ""
     }
   },
   {
@@ -27,6 +37,11 @@
       "en": "Shopware extensions",
       "de": "Shopware-Erweiterungen",
       "fr": "Extensions Shopware"
+    },
+    "description": {
+      "en": "",
+      "de": "",
+      "fr": ""
     }
   },
   {
@@ -37,6 +52,11 @@
       "en": "Corporate design system",
       "de": "Corporate Designsystem",
       "fr": "Design System corporate"
+    },
+    "description": {
+      "en": "",
+      "de": "",
+      "fr": ""
     }
   },
   {
@@ -47,6 +67,11 @@
       "en": "Enterprise project",
       "de": "Enterprise-Projekt",
       "fr": "Projet Enterprise"
+    },
+    "description": {
+      "en": "",
+      "de": "",
+      "fr": ""
     }
   }
 ]

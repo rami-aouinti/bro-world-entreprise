@@ -1,0 +1,4 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {applyDocumentation} from './prepare-documentation.mjs';
+const base=[{repo:'verified',path:'README.md',title:{en:'A',de:'B',fr:'C'}}],settings={title:{en:'New',de:'Neu',fr:'Nouveau'},description:{en:'',de:'',fr:''}};
+test('preserves verified source',()=>{const out=applyDocumentation(base,{schemaVersion:1,items:[{id:'guide-1',settings:{...settings,repo:'malicious'}}]});assert.equal(out[0].repo,'verified');assert.equal(out[0].title.en,'New');assert.equal(base[0].title.en,'A')});
+test('rejects invalid snapshots',()=>{for(const items of [[{id:'guide-2',settings}],[{id:'guide-1',settings:{...settings,title:{en:'Only'}}}],[{id:'guide-1',settings},{id:'guide-1',settings}]])assert.throws(()=>applyDocumentation(base,{schemaVersion:1,items}))});

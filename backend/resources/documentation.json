@@ -1,0 +1,77 @@
+{
+  "guide-1": {
+    "project": "commerce",
+    "repo": "bro-world-cqrs-symfony-7",
+    "path": "README.md",
+    "title": {
+      "en": "Commerce platform",
+      "de": "Commerce-Plattform",
+      "fr": "Plateforme Commerce"
+    },
+    "description": {
+      "en": "",
+      "de": "",
+      "fr": ""
+    }
+  },
+  "guide-2": {
+    "project": "connect",
+    "repo": "bro-world-cqrs-symfony-7",
+    "path": "docs/saas-connect-foundation.md",
+    "title": {
+      "en": "Connect foundation",
+      "de": "Connect-Grundlagen",
+      "fr": "Fondations de Connect"
+    },
+    "description": {
+      "en": "",
+      "de": "",
+      "fr": ""
+    }
+  },
+  "guide-3": {
+    "project": "shopware",
+    "repo": "shopware-bro-world",
+    "path": "docs/plugins.md",
+    "title": {
+      "en": "Shopware extensions",
+      "de": "Shopware-Erweiterungen",
+      "fr": "Extensions Shopware"
+    },
+    "description": {
+      "en": "",
+      "de": "",
+      "fr": ""
+    }
+  },
+  "guide-4": {
+    "project": "enterprise",
+    "repo": "bro-world-entreprise",
+    "path": "docs/CORPORATE-DESIGN-SYSTEM.md",
+    "title": {
+      "en": "Corporate design system",
+      "de": "Corporate Designsystem",
+      "fr": "Design System corporate"
+    },
+    "description": {
+      "en": "",
+      "de": "",
+      "fr": ""
+    }
+  },
+  "guide-5": {
+    "project": "enterprise",
+    "repo": "bro-world-entreprise",
+    "path": "README.md",
+    "title": {
+      "en": "Enterprise project",
+      "de": "Enterprise-Projekt",
+      "fr": "Projet Enterprise"
+    },
+    "description": {
+      "en": "",
+      "de": "",
+      "fr": ""
+    }
+  }
+}

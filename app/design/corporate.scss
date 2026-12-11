@@ -139,3 +139,36 @@
 .engineering-stack span{border:0;padding:3px 0;color:var(--muted);font-weight:600}
 @media(max-width:850px){.editorial-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px}.integration-card{grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:10px 20px}.integration-source{grid-column:2;justify-self:start}}
 @media(max-width:540px){.editorial-grid{grid-template-columns:minmax(0,1fr);gap:0}.editorial-item{padding:16px 0 20px}.integration-card{grid-template-columns:minmax(0,1fr);gap:10px;padding:16px 0}.integration-source{grid-column:1}.integration-heading h3{font-size:18px}.docs-list{gap:0}}
+
+/* Corporate Premium 43.3 — homepage: open editorial compositions. */
+.corporate-home .premium-home-hero{min-height:0;padding-block:clamp(42px,6vw,78px);gap:clamp(24px,4vw,56px);align-items:center}
+.premium-hero-copy{min-width:0}
+.corporate-home .premium-home-hero .eyebrow{border:0;border-radius:0;padding:0;letter-spacing:.11em;font-size:12px;color:var(--accent);margin-bottom:20px}
+.corporate-home .premium-home-hero h1{font-size:clamp(36px,4.7vw,62px);line-height:1.08;letter-spacing:-.045em;max-width:680px;text-wrap:balance}
+.corporate-home .premium-home-hero .lead{max-width:560px;line-height:1.7}
+.premium-home-hero .ecosystem-visual{border-radius:var(--brand-radius,12px);box-shadow:none;min-height:340px}
+.premium-principles{background:transparent}
+.premium-principles .wrap{padding-block:14px;justify-content:space-between}
+.home-product-directory{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px}
+.premium-product{border-top:1px solid var(--line);padding:24px 0;display:grid;grid-template-rows:auto 1fr auto;align-content:start;gap:14px;min-width:0;overflow-wrap:anywhere;height:auto}
+.premium-product-identity{display:flex;gap:14px;align-items:center;min-width:0}
+.premium-product-identity .product-mark{margin:0;width:48px;height:48px;border-radius:12px;box-shadow:none}
+.premium-product-identity>div{min-width:0}
+.premium-product-identity h3{margin:4px 0 0;font-size:clamp(19px,2vw,24px);line-height:1.25;letter-spacing:-.025em}
+.premium-product-description{font-size:15px;line-height:1.65;color:var(--muted);margin:0;max-width:520px}
+.premium-product-link{display:inline-flex;align-items:center;justify-self:start;gap:8px;min-height:44px;text-decoration:none}
+.premium-product-link:hover{text-decoration:underline}
+.corporate-home .home-value-band{background:color-mix(in srgb,var(--surface) 65%,var(--bg));border-block:1px solid var(--line)}
+.premium-benefits .engineering-icon{margin:0}
+.corporate-home .homepage-brand-visual{border-radius:var(--brand-radius,12px);box-shadow:none}
+.premium-engineering{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:36px;align-items:start}
+.premium-engineering-intro,.premium-engineering-detail{min-width:0;overflow-wrap:anywhere}
+.premium-engineering .engineering-principles{grid-template-columns:minmax(0,1fr);margin:0;gap:0}
+.premium-engineering .engineering-principles article{background:transparent;border:0;border-top:1px solid var(--line);border-radius:0;padding:16px 0}
+.premium-engineering .engineering-principles .engineering-icon{float:left;margin:0 14px 8px 0}
+.premium-engineering .engineering-principles h3{margin:0 0 6px}
+.premium-engineering .engineering-principles p{font-size:14px;line-height:1.6}
+.premium-engineering .tags{margin-top:16px}
+.premium-engineering .tags span{border:0;padding:4px 0;margin-right:12px;color:var(--muted);font-weight:650;font-size:13px}
+@media(max-width:850px){.premium-engineering{grid-template-columns:minmax(0,1fr);gap:24px}.home-product-directory{gap:0 24px}.premium-principles .wrap{justify-content:flex-start}}
+@media(max-width:540px){.corporate-home .premium-home-hero{padding-block:32px}.corporate-home .premium-home-hero h1{font-size:clamp(32px,8.5vw,44px)}.premium-home-hero .ecosystem-visual{min-height:330px}.home-product-directory{grid-template-columns:minmax(0,1fr);gap:0}.premium-product{padding:18px 0;gap:10px}.premium-product-identity .product-mark{width:42px;height:42px}.premium-engineering .engineering-principles .engineering-icon{float:none;margin-bottom:8px}}

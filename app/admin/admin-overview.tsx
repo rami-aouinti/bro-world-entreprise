@@ -13,7 +13,7 @@ import SettingsOutlined from '@mui/icons-material/SettingsOutlined';
 import RefreshOutlined from '@mui/icons-material/RefreshOutlined';
 import {type AdminSection} from './admin-frame';
 type Entry={id?:number;slug:string;locale:string;title:string;published:boolean};
-const modules=[['content','Solutions','Manage your multilingual catalog',Inventory2Outlined],['pages','Page builder','Update website content',ArticleOutlined],['appearance','Appearance','Customize your visual identity',PaletteOutlined],['media','Media library','Organize images and logos',PermMediaOutlined],['publishing','Publishing center','Request website releases',RocketLaunchOutlined],['operations','Operations','Review maintenance and system status',SettingsOutlined]] as const;
+const modules=[['content','Solutions','Manage your multilingual catalog',Inventory2Outlined],['pages','Page builder','Update website content',ArticleOutlined],['translations','Translation center','Review localized CMS records',LanguageOutlined],['appearance','Appearance','Customize your visual identity',PaletteOutlined],['media','Media library','Organize images and logos',PermMediaOutlined],['publishing','Publishing center','Request website releases',RocketLaunchOutlined],['operations','Operations','Review maintenance and system status',SettingsOutlined]] as const;
 export function AdminOverview({items,onSection,onRefresh,busy}:{items:Entry[];onSection:(s:AdminSection)=>void;onRefresh:()=>void;busy:boolean}){
  const published=items.filter(i=>i.published).length,total=items.length,drafts=total-published;
  const languages=[['en','English'],['de','Deutsch'],['fr','Français']] as const;

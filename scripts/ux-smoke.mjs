@@ -50,5 +50,7 @@ try{
  await page.getByRole('button',{name:'Open navigation'}).click();await page.locator('.admin-nav').getByRole('button',{name:'Solutions',exact:true}).click();await page.getByRole('button',{name:'New entry'}).waitFor();await fit('admin mobile solutions');
  await page.getByRole('button',{name:'New entry'}).click();await page.getByRole('dialog').waitFor();await page.getByRole('button',{name:'Cancel',exact:true}).click();
  await page.setViewportSize({width:1440,height:900});await page.locator('.admin-nav').getByRole('button',{name:'Overview',exact:true}).click();await page.locator('.admin-overview').waitFor();await fit('admin desktop');
+ for(const endpoint of ['pages','blog','documentation','navigation','showcase'])await page.route('**/api/admin/'+endpoint,r=>r.fulfill({json:{items:{}}}));
+ await page.locator('.admin-nav').getByRole('button',{name:'Translation center',exact:true}).click();await page.getByText('18 records',{exact:true}).waitFor();assert.equal(await page.getByText('Missing',{exact:true}).count(),17);await fit('translation center desktop');
  assert.deepEqual(errors,[],'Uncaught browser errors');console.log('Responsive, brand image, theme persistence and mocked admin navigation checks passed.');
 }finally{await browser?.close();await new Promise(r=>server.close(r))}

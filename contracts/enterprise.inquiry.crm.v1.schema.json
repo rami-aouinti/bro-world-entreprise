@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:bro-world:enterprise:inquiry:crm:v1",
+  "title": "Synthetic crm inquiry contract",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "eventId",
+    "occurredAt",
+    "mode",
+    "destination",
+    "kind",
+    "locale"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "eventId": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{32}$"
+    },
+    "occurredAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "mode": {
+      "const": "synthetic"
+    },
+    "destination": {
+      "const": "crm"
+    },
+    "kind": {
+      "const": "demo"
+    },
+    "locale": {
+      "enum": [
+        "en",
+        "de",
+        "fr"
+      ]
+    }
+  }
+}

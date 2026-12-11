@@ -207,6 +207,22 @@
           }
         }
       }
+    },
+    "/api/admin/business-integrations": {
+      "get": {
+        "summary": "Read disabled CRM and HelpDesk contract readiness (admin only)",
+        "responses": {
+          "200": {
+            "description": "Contract readiness; no dispatch"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Administrator required"
+          }
+        }
+      }
     }
   },
   "components": {

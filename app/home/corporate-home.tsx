@@ -10,6 +10,7 @@ import {BrandVisual} from '../design/brand-visual';
 import {ProductIcon} from '../design/product-icon';
 import {pageOverride,pageTarget} from '../design/pages';
 import {IndustryCases} from '../industries/industry-cases';
+import {ResourcePreview} from '../resources/resource-center';
 import {ProductShowcase} from '../solutions/product-showcase';
 import {solutions} from '../solutions/catalog';
 import {publishedContent} from '../solutions/published';
@@ -29,6 +30,7 @@ export function CorporateHome({locale}:{locale:Locale}){
  <section className="wrap section homepage-engineering" id="technology"><div className="tech"><SectionHeading eyebrow={c.engineering} title={c.tech} description={c.techText}/><EngineeringPrinciples locale={locale}/><div className="tags">{['Symfony','React','Next.js','Shopware','Docker','Microservices','CQRS'].map(t=><span key={t}>{t}</span>)}</div><div className="bw-actions home-tech-actions"><CorporateAction href={href('/technology/')} variant="outlined">{c.resources}</CorporateAction></div></div></section>
  <ProductShowcase locale={locale}/>
  <CorporateSection id="about"><div className="home-about"><SectionHeading eyebrow="BRO WORLD" title={c.about} description={c.aboutText}/><div className="bw-actions"><CorporateAction href={href('/about/')} variant="outlined">{c.aboutAction}</CorporateAction><Link className="bw-text-link" href={href('/resources/')}>{c.resourcesAction} ↗</Link></div></div></CorporateSection>
+ <ResourcePreview locale={locale}/>
  <section className="wrap home-contact-section" id="contact"><div className="home-contact"><div><h2>{c.contact}</h2><p>{c.contactText}</p></div><CorporateAction href={href('/contact/')}>{c.contactAction}</CorporateAction></div></section>
  </main>
 }

@@ -1,5 +1,5 @@
-import {pageText,pageSeo,pageTarget} from '../design/pages';
-import type {Metadata} from 'next';
-const page=pageText('en','resources',"Explore our engineering projects.","Source code and project documentation are available through our public GitHub repositories where published.");
-export const metadata:Metadata=pageSeo('en','resources',page.title,page.description);
-export default function Resources(){return <main id="main" className="wrap section"><p className="eyebrow">DEVELOPER RESOURCES</p><h1 className="inner-title">{page.title}</h1><p className="lead">{page.description}</p><div className="grid">{[{name:'Commerce platform',url:'https://github.com/rami-aouinti/bro-world-cqrs-symfony-7'},{name:'Shopware extensions',url:'https://github.com/rami-aouinti/shopware-bro-world'},{name:'Corporate website',url:'https://github.com/rami-aouinti/bro-world-entreprise'}].map(x=><article key={x.name} className="solution"><h3>{x.name}</h3><a href={x.url}>GitHub ↗</a></article>)}</div>{page.ctaLabel&&<a className="primary" href={pageTarget(page.ctaTarget)}>{page.ctaLabel} ↗</a>}</main>}
+import {pageSeo} from '../design/pages';
+import {resourceCopy} from './copy';
+import {ResourceCenter} from './resource-center';
+export const metadata=pageSeo('en','resources',resourceCopy.en.title,resourceCopy.en.intro);
+export default function Page(){return <ResourceCenter locale="en"/>}

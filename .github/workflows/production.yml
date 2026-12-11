@@ -37,7 +37,7 @@ jobs:
           mkdir -p /tmp/bw-candidate/site/admin
           touch /tmp/bw-candidate/site/index.html /tmp/bw-candidate/site/admin/index.html /tmp/bw-candidate/site/sitemap.xml
           git rev-parse HEAD > /tmp/bw-candidate/COMMIT
-          printf '{"pages":36,"errors":[]}' > /tmp/bw-candidate/seo-report.json
+          printf '{"pages":45,"errors":[]}' > /tmp/bw-candidate/seo-report.json
           (cd /tmp/bw-candidate/site; find . -type f -print0 | sort -z | xargs -0 sha256sum > ../FILES-SHA256SUMS)
           CANDIDATE_DIR=/tmp/bw-candidate bash deploy/verify-candidate.sh
           echo tampered >> /tmp/bw-candidate/site/index.html

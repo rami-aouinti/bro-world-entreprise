@@ -18,10 +18,10 @@ jobs:
           docker network create bro-world-platform_default
           docker run -d --name shared-mysql --network bro-world-platform_default -e MYSQL_ROOT_PASSWORD=ci-root -e MYSQL_DATABASE=enterprise -e MYSQL_USER=enterprise -e MYSQL_PASSWORD=ci-pass mysql:8.0.33
           for i in $(seq 1 60); do
-            if docker exec shared-mysql mysql -uenterprise -pci-pass -Denterprise -e 'SELECT 1' >/dev/null 2>&1; then break; fi
+            if docker exec shared-mysql mysql --protocol=TCP -h127.0.0.1 -uenterprise -pci-pass -Denterprise -e 'SELECT 1' >/dev/null 2>&1; then break; fi
             sleep 2
           done
-          docker exec shared-mysql mysql -uenterprise -pci-pass -Denterprise -e 'SELECT 1'
+          docker exec shared-mysql mysql --protocol=TCP -h127.0.0.1 -uenterprise -pci-pass -Denterprise -e 'SELECT 1'
           # Reproduce restrictive production checkout permissions before building.
           chmod -R go-rwx backend
           docker compose -f compose.compact.yaml up -d --build
@@ -60,6 +60,7 @@ jobs:
       - if: always()
         run: |
           docker compose -f compose.compact.yaml logs --tail=80 || true
+          docker logs --tail=80 shared-mysql || true
           docker compose -f compose.compact.yaml down -v || true
           docker rm -f shared-mysql || true
           docker network rm bro-world-platform_default || true

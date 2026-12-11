@@ -1,6 +1,7 @@
 import {readFile} from 'node:fs/promises';
 const origin='https://bro-world.de';
-const routes=['/','/solutions/','/technology/','/about/','/resources/','/contact/',...['commerce','shopware','crm','workspace','helpdesk','connect'].map(s=>'/solutions/'+s+'/')];
+const articles=JSON.parse(await readFile('app/resources/articles.json','utf8'));
+const routes=['/','/solutions/','/technology/','/about/','/resources/','/contact/',...['commerce','shopware','crm','workspace','helpdesk','connect'].map(s=>'/solutions/'+s+'/'),...articles.map(a=>'/resources/'+a.slug+'/')];
 const locales=['en','de','fr'],url=(l,r)=>origin+(l==='en'?'':'/'+l)+r;
 const errors=[],checks=[];
 for(const route of routes)for(const locale of locales){

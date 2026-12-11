@@ -71,5 +71,7 @@ jobs:
           name: validated-cms-release
           path: /tmp/bw-real-candidate/
           if-no-files-found: error
+      - name: Validate nonempty CMS publication (synthetic only)
+        run: bash scripts/ci-publication-fixtures.sh
       - if: always()
         run: docker compose -f compose.production.yaml logs --tail=80 && docker compose -f compose.production.yaml down -v

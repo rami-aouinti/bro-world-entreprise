@@ -45,6 +45,7 @@ jobs:
           json.dump({'pages':[{'path':p} for p in paths+[p+'/'+k+'/' for p in ('','/de','/fr') for k in ('impressum','privacy')]],'errors':[]},open('/tmp/bw-candidate/quality-report.json','w'))
           PY
           (cd /tmp/bw-candidate/site; find . -type f -print0 | sort -z | xargs -0 sha256sum > ../FILES-SHA256SUMS)
+          for kind in content appearance brand pages navigation blog documentation showcase; do printf '%064d  %s.json\n' 0 "$kind"; done > /tmp/bw-candidate/SNAPSHOT-SHA256SUMS
           CANDIDATE_DIR=/tmp/bw-candidate bash deploy/verify-candidate.sh
           echo tampered >> /tmp/bw-candidate/site/index.html
           if CANDIDATE_DIR=/tmp/bw-candidate bash deploy/verify-candidate.sh; then echo 'Tampered artifact accepted'; exit 1; fi

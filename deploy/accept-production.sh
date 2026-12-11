@@ -10,7 +10,7 @@ curl -fsS --max-time 20 https://auth.bro-world.de/realms/bro-world-enterprise/.w
 for locale in en de fr; do
  curl -fsS --max-time 20 "$origin/api/v1/$locale/solutions" | python3 -c 'import json,sys; assert len(json.load(sys.stdin)["items"])==6'
 done
-for route in identity/me identity/sessions publications operations notifications media; do
+for route in identity/me identity/sessions publications operations notifications media blog documentation showcase business-integrations; do
  code="$(curl -sS --max-time 20 -o /dev/null -w '%{http_code}' "$origin/api/admin/$route")"
  [[ "$code" = 401 ]] || { echo "Unexpected unauthenticated status: $route $code" >&2; exit 1; }
 done
@@ -25,4 +25,5 @@ for domain in shop.bro-world.de bro-world.tech cv.bro-world.tech; do
  [[ "$code" = 200 ]] || { echo "$domain HTTP $code" >&2; exit 1; }
  echo "$domain HTTP $code"
 done
-echo 'Public acceptance checks passed. Authenticated browser, backup, monitoring and recovery checks remain manual.'
+test "$(curl -sS --max-time 20 -o /dev/null -w '%{http_code}' -H 'Content-Type: application/json' -d '{}' "$origin/api/v1/contact")" = 503
+ echo 'Public acceptance checks passed. Authenticated browser, backup, monitoring and recovery checks remain manual.'

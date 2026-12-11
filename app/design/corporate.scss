@@ -67,3 +67,5 @@
 
 /* Keyboard visibility and readable interaction targets. */
 :where(input,textarea,select):focus-visible{outline:2px solid var(--accent2);outline-offset:3px}.resource-topics button{min-height:44px}.footer-legal a{display:inline-flex;align-items:center;min-height:32px}.skip-link:focus{outline:3px solid var(--accent2)}@media(prefers-reduced-motion:reduce){.visual .core{animation:none!important}}
+
+.portfolio-grid{margin-top:32px}.portfolio-card{overflow-wrap:anywhere}.portfolio-card h2{font-size:clamp(20px,2.2vw,26px);margin-bottom:14px}.portfolio-page .inner-title{overflow-wrap:anywhere}.portfolio-page>.muted{margin:20px 0}

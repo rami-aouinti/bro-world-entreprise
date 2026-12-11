@@ -29,9 +29,11 @@ git archive "$sha" | tar -x -C "$stage/source"
  npm run test:brand
  npm run test:pages
  npm run test:navigation
+ npm run test:showcase
  npm run typecheck
  npm run build
  node scripts/check-seo.mjs > "$stage/seo-report.json"
+ node scripts/check-quality.mjs "$stage/seo-report.json" > "$stage/quality-report.json"
  cp -a out "$stage/site"
 )
 printf '%s\n' "$sha" > "$stage/COMMIT"

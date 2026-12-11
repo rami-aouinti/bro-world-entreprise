@@ -2,7 +2,7 @@ import {readFile,stat,readdir} from 'node:fs/promises';
 import {resolve,dirname,join} from 'node:path';
 import {gzipSync} from 'node:zlib';
 const root=resolve('out'),origin='https://bro-world.de',errors=[],pages=[];
-const report=JSON.parse(await readFile('seo-report.json','utf8'));
+const report=JSON.parse(await readFile(process.argv[2]||'seo-report.json','utf8'));
 const paths=[...report.checks.map(x=>x.path),...['','/de','/fr'].flatMap(p=>['/impressum/','/privacy/'].map(s=>p+s))];
 const attr=(tag,k)=>tag.match(new RegExp('(?:^|\\s)'+k+'="([^"]*)"','i'))?.[1];
 const budgets={htmlGzip:256*1024,initialJsGzip:1024*1024,cssGzip:256*1024,image:5*1024*1024};

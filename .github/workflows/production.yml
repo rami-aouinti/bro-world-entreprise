@@ -37,7 +37,13 @@ jobs:
           mkdir -p /tmp/bw-candidate/site/admin
           touch /tmp/bw-candidate/site/index.html /tmp/bw-candidate/site/admin/index.html /tmp/bw-candidate/site/sitemap.xml
           git rev-parse HEAD > /tmp/bw-candidate/COMMIT
-          printf '{"pages":48,"errors":[]}' > /tmp/bw-candidate/seo-report.json
+          python3 - <<'PY'
+          import json
+          routes=['/','/solutions/','/technology/','/about/','/resources/','/contact/','/documentation/']+['/solutions/'+s+'/' for s in ['commerce','shopware','crm','workspace','helpdesk','connect']]+['/resources/'+a['slug']+'/' for a in json.load(open('app/resources/articles.json'))]
+          paths=[p+r for p in ('','/de','/fr') for r in routes]
+          json.dump({'pages':len(paths),'errors':[],'checks':[{'path':p} for p in paths]},open('/tmp/bw-candidate/seo-report.json','w'))
+          json.dump({'pages':[{'path':p} for p in paths+[p+'/'+k+'/' for p in ('','/de','/fr') for k in ('impressum','privacy')]],'errors':[]},open('/tmp/bw-candidate/quality-report.json','w'))
+          PY
           (cd /tmp/bw-candidate/site; find . -type f -print0 | sort -z | xargs -0 sha256sum > ../FILES-SHA256SUMS)
           CANDIDATE_DIR=/tmp/bw-candidate bash deploy/verify-candidate.sh
           echo tampered >> /tmp/bw-candidate/site/index.html

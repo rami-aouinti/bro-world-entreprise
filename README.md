@@ -1,5 +1,7 @@
 # Bro World Enterprise
 
+> Current status: Corporate Experience V2, with 48 indexed public routes and six legal draft routes in EN/DE/FR, a Symfony CMS, OIDC administration and manual release delivery. Historical implementation notes below describe earlier development stages and are not current operational instructions. See [final engineering audit](docs/CORPORATE-V2-AUDIT.md) and [legal readiness](docs/LEGAL-READINESS.md) before release. Public deployment of V2 is not approved.
+
 Corporate website for https://bro-world.de. Next.js App Router, React, TypeScript and SCSS. Static export to `out/` for independent Apache/Plesk hosting.
 
 ## Development

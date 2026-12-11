@@ -32,6 +32,14 @@ try{
  for(const prefix of ['', '/de','/fr']){await page.goto(origin+prefix+'/contact/?kind=demo&product=commerce');await page.waitForFunction(()=>document.querySelector('input[name="product"]')?.value==='commerce');assert.equal(await page.locator('input[name="kind"]').inputValue(),'demo');await fit(prefix+'/contact mobile')}
  let requestBody;await page.route('**/api/v1/contact',r=>{requestBody=r.request().postDataJSON();return r.fulfill({status:503,json:{error:'contact_disabled'}})});await page.locator('input[name="name"]').fill('Demo User');await page.locator('input[name="email"]').fill('demo@example.invalid');await page.locator('textarea[name="message"]').fill('Example request');await page.locator('input[name="privacy"]').check();await page.locator('#contact-form button[type="submit"]').click();await page.locator('#contact-form [role="alert"]').waitFor();assert.equal(requestBody.kind,'demo');assert.ok(requestBody.message.includes('Bro World Commerce'));assert.equal(requestBody.privacyAcknowledged,true);assert.equal(await page.locator('textarea[name="message"]').inputValue(),'Example request');
  for(const prefix of ['', '/de','/fr'])for(const kind of ['impressum','privacy']){await page.goto(origin+prefix+'/'+kind+'/');assert.equal(await page.locator('main h1').count(),1);assert.equal(await page.locator('.legal-draft').count(),1);assert.equal(await page.locator('footer .footer-legal a').count(),3);await fit(prefix+'/'+kind+' mobile')}
+ // Basic semantic and keyboard checks, not a WCAG certification.
+ for(const prefix of ['', '/de','/fr']){
+  await page.goto(origin+prefix+'/');await page.waitForFunction(l=>document.documentElement.lang===l,prefix.slice(1)||'en');
+  assert.equal(await page.locator('main').count(),1);assert.equal(await page.locator('img:not([alt])').count(),0);
+  await page.keyboard.press('Tab');assert.ok(await page.locator('.skip-link').evaluate(e=>document.activeElement===e));await page.keyboard.press('Enter');
+  assert.equal(new URL(page.url()).hash,'#main');
+  await page.emulateMedia({reducedMotion:'reduce'});assert.equal(await page.evaluate(()=>getComputedStyle(document.documentElement).scrollBehavior),'auto');await page.emulateMedia({reducedMotion:'no-preference'});
+ }
  // Browser-only mocked CMS responses; no production credentials or network calls.
  await page.route('**/api/v1/oidc/config',r=>r.fulfill({json:{enabled:true,issuer:'https://example.invalid/realms/test',clientId:'test'}}));
  await page.route('**/api/v1/oidc/session',r=>r.fulfill({json:{connected:true}}));

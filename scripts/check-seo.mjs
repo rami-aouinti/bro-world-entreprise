@@ -11,7 +11,7 @@ for(const route of routes)for(const locale of locales){
  const attr=(tag,k)=>tag.match(new RegExp('(?:^|\\s)'+k+'="([^"]*)"','i'))?.[1];
  const link=(rel,lang)=>tags.find(t=>attr(t,'rel')===rel&&(!lang||attr(t,'hreflang')===lang));
  const meta=(key,value)=>tags.find(t=>attr(t,key)===value);
- const tests={title:!!html.match(/<title>[^<]+<\/title>/),description:!!attr(meta('name','description')||'','content'),canonical:attr(link('canonical')||'','href')===url(locale,route),hreflang:[...locales,'x-default'].every(l=>attr(link('alternate',l)||'','href')===url(l==='x-default'?'en':l,route)),openGraph:!!attr(meta('property','og:title')||'','content'),twitter:!!attr(meta('name','twitter:card')||'','content')};
+ const tests={oneH1:(html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi,'').match(/<h1(?:\s|>)/gi)||[]).length===1,title:!!html.match(/<title>[^<]+<\/title>/),description:!!attr(meta('name','description')||'','content'),canonical:attr(link('canonical')||'','href')===url(locale,route),hreflang:[...locales,'x-default'].every(l=>attr(link('alternate',l)||'','href')===url(l==='x-default'?'en':l,route)),openGraph:!!attr(meta('property','og:title')||'','content'),twitter:!!attr(meta('name','twitter:card')||'','content')};
  for(const [k,v] of Object.entries(tests))if(!v)errors.push(path+' '+k);
  checks.push({path,checks:tests});
 }

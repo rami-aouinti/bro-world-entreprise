@@ -19,7 +19,8 @@
     "test:navigation": "node --test scripts/navigation.test.mjs",
     "seo:check": "node scripts/check-seo.mjs",
     "test:ux": "node scripts/ux-smoke.mjs",
-    "test:showcase": "node scripts/check-showcase.mjs"
+    "test:showcase": "node scripts/check-showcase.mjs",
+    "test:quality": "node scripts/check-quality.mjs"
   },
   "dependencies": {
     "next": "^16.0.0",

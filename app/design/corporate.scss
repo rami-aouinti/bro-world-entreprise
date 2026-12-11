@@ -218,3 +218,25 @@
 @media(min-width:851px){.product-page #use-cases .industry-single .premium-industry{grid-template-columns:minmax(0,1fr) minmax(0,1.6fr)}}
 @media(max-width:850px){.premium-product-hero,.product-page #product-experience .experience-layout,.product-page .industry-single .premium-industry{grid-template-columns:minmax(0,1fr);gap:24px}.premium-portfolio-grid{gap:0 24px}}
 @media(max-width:540px){.premium-product-hero{padding-block:12px 20px}.premium-product-hero .product-workflow{padding:16px}.premium-portfolio-grid{grid-template-columns:minmax(0,1fr);gap:0}.product-page .industry-single .premium-industry{gap:12px}.product-section-nav{gap:0 12px}.product-section-nav a{font-size:12px}}
+
+/* Corporate Premium 43.5 — approved screenshots, editorial presentation. */
+.showcase-grid{align-items:start;gap:32px}
+.showcase-card{border:0;border-radius:0;background:transparent;overflow:visible}
+.showcase-preview{border:1px solid var(--line);border-radius:var(--brand-radius,12px);overflow:hidden;background:var(--surface);display:grid;place-items:center}
+.showcase-preview img{max-height:520px;object-fit:contain}
+.showcase-copy{padding:16px 0 0}
+.showcase-copy h3{font-size:20px;line-height:1.35;margin:0 0 8px}
+.showcase-copy p{margin:0 0 8px;line-height:1.65}
+.showcase-featured{grid-template-columns:minmax(0,1fr)}
+.showcase-featured .showcase-card{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:28px;align-items:center}
+.showcase-featured .showcase-copy{padding:0}
+.showcase-featured .showcase-preview img{max-height:560px}
+.showcase-thumbnails{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));gap:12px;margin-top:24px}
+.showcase-thumbnail{display:grid;gap:8px;align-content:start;min-width:0;padding:8px;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:var(--brand-radius,12px);font:inherit;text-align:left;cursor:pointer}
+.showcase-thumbnail[aria-pressed=true]{border-color:var(--accent);outline:1px solid var(--accent)}
+.showcase-thumbnail img{width:100%;height:90px;object-fit:contain;background:var(--bg)}
+.showcase-thumbnail span{font-size:12px;line-height:1.4;overflow-wrap:anywhere}
+.showcase-dialog-title{overflow-wrap:anywhere;gap:12px}
+.showcase-dialog-title .MuiIconButton-root{flex-shrink:0}
+@media(max-width:850px){.showcase-featured .showcase-card{grid-template-columns:minmax(0,1fr);gap:16px}}
+@media(max-width:540px){.showcase-grid{gap:20px}.showcase-thumbnails{grid-template-columns:repeat(2,minmax(0,1fr))}}

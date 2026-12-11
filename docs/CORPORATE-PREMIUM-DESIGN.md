@@ -18,3 +18,6 @@ Localized section navigation, an editorial featured first article (manifest orde
 
 ## 43.7 — Engineering and technology
 Reference architecture is now a compact five-layer structured diagram with icons, descriptions and technology labels, retaining the explicit conceptual disclaimer. Source-backed project profiles and three documented Commerce services use responsive directories with existing source links; security and delivery evidence remains unchanged in scope. Company hero, vision, mission, principles and ecosystem links use open editorial layouts. No invented deployment topology, live status or additional service claims. Browser checks extended; CI and visual validation pending. No deployment.
+
+## 43.8 — Navigation and footer
+Refines the sticky header and brand identity, active link underline, compact language controls, lightweight mega menu rows and mobile disclosure. Footer retains four content groups, CMS-configured labels/order/visibility/tagline and legal links with simpler typography. Existing focus, Escape, outside click, route-change dismissal and locale/theme behavior are retained. Browser assertions added for header/footer structure and borderless menu entries. No new dependencies or backend changes. CI and production visual validation pending.
